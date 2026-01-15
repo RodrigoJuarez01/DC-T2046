@@ -1,0 +1,53 @@
+\section{Arquitectura de la Solución}
+
+Se ha optado por una arquitectura basada en \textit{Consultas Analíticas Agregadas} para disminuir el tiempo de respuesta y errores de concurrencia en la API de Zoho Books.
+
+\subsection{Diagrama de Secuencia}
+
+En la figura \ref{fig:secuencia_arquitectura} se define la arquitectura mediante un diagrama de secuencia, dicha arquitectura involucra la obtención de datos usando \textit{Zoho Analytics}, para posteriomente hacer la agrupación y procesamiento de datos usando \textit{Zoho Catalyst}. Finalmente, se desplegará el resultante por medio de un widget incrustado en \textit{Zoho Creator}. La comunicación entre las plataformas se haría mediante peticiones \textit{REST}. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{./imagenes/diagrama_de_secuencia_03.png} 
+    \caption{Diagrama de secuencia: Interacción entre el Widget, Catalyst y Analytics para flujos de consulta y generación de archivos.}
+    \label{fig:secuencia_arquitectura}
+\end{figure}
+
+\subsection{Estrategia Técnica}
+\begin{itemize}
+    \item \textbf{Fuente de Datos:} Se habilitarán tablas de consulta en \textit{Zoho Analytics} que unifican las relaciones entre Facturas, Pagos, Notas de Crédito y Detalle de Partidas (Productos).
+    \item \textbf{Backend (Catalyst):} Microservicio en Python encargado de orquestar la consulta SQL. 
+    \begin{itemize}
+        \item Implementará \textit{Paginación} (Offset/Limit) para manejar grandes volúmenes de datos.
+        \item Ejecutará \textit{Consultas Condicionales}: Si el usuario solicita ''Ver Productos'', se ajustará la query para incluir el desglose de partidas.
+        \item Implementará algoritmo de "Running Balance" para determinar saldos acumulados cronológicos.
+        \item Generará archivos binarios para garantizar consistencia visual en todos los canales (Widget y futuros envíos de correo).
+        \item Procesará los datos y regresará una estructura en formato JSON para que sea renderizada en el widget.
+    \end{itemize}
+    \item \textbf{Frontend (Widget):} Interfaz encargada del renderizado de la tabla y gestión de filtros.
+    % \item \textbf{Motor de Exportación (Client-side):} Librerías internas del Widget que transforman la vista actual en archivos PDF o Excel estilizados.
+\end{itemize}
+
+\subsection{Stack Tecnológico Definido}
+
+\textbf{Frontend (Zoho Creator Widget):}
+\begin{itemize}
+    \item \textbf{Framework:} React JS (para manejo de estados complejos).
+    \item \textbf{UI Grid:} TanStack Table (React Table v8).
+    \item \textbf{Comunicación:} Axios (peticiones REST asíncronas al microservicio).
+\end{itemize}
+
+\textbf{Backend (Zoho Catalyst - Python):}
+\begin{itemize}
+    \item \textbf{Procesamiento de Datos:} Pandas / NumPy.
+    \item \textbf{Base de Datos:} Conector directo a Zoho Analytics (SQL).
+    \item \textbf{Motor de Reportes:}
+    \begin{itemize}
+        \item \textbf{Jinja2:} Para renderizado de plantillas HTML dinámicas (separación de diseño y datos).
+        \item \textbf{WeasyPrint / xhtml2pdf:} Para la conversión de HTML a PDF con soporte de CSS de impresión.
+        \item \textbf{XlsxWriter:} Para la generación avanzada de archivos Excel.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Consideraciones de Sincronización}
+Dado que la fuente es un sistema analítico (\textit{Zoho Analytics}), se establece como premisa técnica y operativa que la información mostrada tendrá una latencia máxima de 2 horas (tiempo de sincronización estándar). Esto tiene por objetivo priorizar la disponibilidad del servicio sobre la inmediatez transaccional.

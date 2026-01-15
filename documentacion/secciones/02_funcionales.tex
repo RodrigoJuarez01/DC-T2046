@@ -1,0 +1,84 @@
+\section{Requerimientos Funcionales}
+
+\subsection{Generación y Filtros}
+\begin{enumerate}
+    \item \textbf{Búsqueda y Generación:} El usuario podrá generar el estado de cuenta seleccionando un cliente mediante una búsqueda (\textit{ID Num Cliente}, Razón Social o RFC).
+    \item \textbf{Generación de Reporte:} El usuario podrá generar el estado de cuenta posterior al selector de filtros y agrupaciones.
+    \item \textbf{Nivel de Detalle (Productos):} Se incluirá un control opcional (checkbox) para ''Mostrar Detalle de Partidas''. 
+    \begin{itemize}
+        \item \textit{Desactivado:} Muestra un renglón por factura (resumido).
+        \item \textit{Activado:} Desglosa los productos o servicios dentro de la tabla o en una columna concatenada (según volumen de datos).
+    \end{itemize}
+    \item \textbf{Limpieza Automática:} El sistema detectará columnas con valores vacíos y las ocultará automáticamente del reporte final.
+\item \textbf{Agrupación Dinámica:} Posibilidad de agrupar las facturas por \textit{Dirección de Envío} o \textit{RFC} calculando subtotales por grupo.
+\end{enumerate}
+
+\subsection{Modos de Visualización}
+El sistema permitirá cambiar el criterio de agrupación principal (Eje) para adaptar el análisis a diferentes contextos operativos:
+
+\begin{enumerate}
+    \item \textbf{Por Factura (Enfoque Contable):} 
+    \begin{itemize}
+        \item \textit{Eje Principal:} Factura / Remisión.
+        \item \textit{Objetivo:} Determinar saldos insolutos y antigüedad de deuda por documento fiscal individual.
+    \end{itemize}
+    
+    \item \textbf{Por Pago (Enfoque Financiero):}
+    \begin{itemize}
+        \item \textit{Eje Principal:} Pago Recibido (Depósito).
+        \item \textit{Objetivo:} Conciliación bancaria y revisión de la dispersión de un pago hacia múltiples facturas.
+    \end{itemize}
+    
+    \item \textbf{Por Orden de Venta (Enfoque Operativo):}
+    \begin{itemize}
+        \item \textit{Eje Principal:} Orden de Venta (ODV).
+        \item \textit{Objetivo:} Trazabilidad completa del ciclo de venta, agrupando entregas parciales y facturación bajo un mismo pedido.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Agrupación Multinivel}
+El motor de procesamiento permitirá agrupaciones jerárquicas anidadas (ej. Agrupar por \textit{RFC}, y dentro de cada RFC agrupar por \textit{Dirección de envío}).
+
+\subsection{Gestión de Columnas y Datos}
+Se definen las siguientes reglas para la manipulación de la información en pantalla y reportes:
+
+\begin{enumerate}
+    \item \textbf{Selector de Columnas (Manual):} El usuario dispondrá de un menú ''Mostrar/Ocultar'' para desplegar columnas específicas según su necesidad, adicional a la función de ocultar columnas automáticamente.
+    \item \textbf{Diccionario de Comportamiento:} Se anexa en la sección de Datos \ref{subsubsec:diccionario_datos} la tabla detallada de campos disponibles, especificando cuáles funcionan como filtros, cuáles son agrupadores y cuáles son candidatos a ocultarse automáticamente.
+\end{enumerate}
+
+\subsection{Lógica de Visualización (Frontend)}
+El Widget aplicará las siguientes reglas sobre el set de datos recibido:
+\begin{enumerate}
+    \item \textbf{Colapsado de Columnas:} El sistema detectará automáticamente las columnas que tengan valor nulo en la totalidad de la consulta y las ocultará.
+    \item \textbf{Visualización Continua (Scroll):} Se desplegarán todos los registros del periodo en una sola vista vertical para facilitar la lectura de totales, eliminando la necesidad de paginación visual. 
+    \item \textbf{Indicadores Visuales:} 
+    \begin{itemize}
+        \item Saldos a favor (negativos) se resaltarán en color distintivo.
+        \item Facturas vencidas se marcarán con un indicador visual de alerta.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Exportación de Documentos}
+Los archivos descargables tendrán un formato estático y formal:
+
+\begin{itemize}
+    \item \textbf{Excel (.xlsx):} Contendrá los datos filtrados, agrupados y estilizados.
+    \item \textbf{PDF (.pdf):} Se generará utilizando una \textit{Plantilla de Impresión} dedicada, con las siguientes consideraciones: 
+    \begin{itemize}
+        \item \textbf{Formato:} Incluirá encabezado con logotipo oficial, Datos Fiscales del Emisor y del Cliente seleccionado, y Pie de página con numeración.
+        \item \textbf{Restricción de Ancho:} En caso de requerirlo, el reporte se generará en orientación horizontal. Debido a las limitaciones físicas del tamaño carta/A4, si el usuario selecciona un número excesivo de columnas, el sistema ajustará automáticamente el tamaño de la fuente para intentar ajustar el contenido, pudiendo afectar la legibilidad.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Procesamiento de Datos}
+\begin{itemize}
+    \item \textbf{Consolidación de Información:} El sistema consultará una vista materializada en \textit{Zoho Analytics} que ya contiene la relación pre-procesada entre Facturas, Pagos, Notas de Crédito y Guías de Envío.
+    \item \textbf{Procesamiento de Información:} El sistema agrupará y desplegará datos dependiendo de las opciones seleccionadas por el usuario.
+    \item \textbf{Latencia Aceptada:} Se establece que la información tendrá un desfase de sincronización estándar (aproximadamente 2 horas), priorizando la estabilidad del sistema y evitando errores de concurrencia en Zoho Books.
+\end{itemize}
+
+% \subsection{Reglas de Negocio}
+%     \begin{itemize}
+%         \item \textbf{Cálculo de Saldos:} Saldo Insoluto = (Total Factura - Notas de Crédito Aplicadas - Pagos Recibidos).
+%     \end{itemize}

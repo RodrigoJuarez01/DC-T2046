@@ -1,0 +1,53 @@
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{graphicx}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{amsmath} 
+\usepackage{amssymb}
+\usepackage{parskip}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{array}
+
+\usepackage{eso-pic}   % Permite poner cosas en el "fondo" de la página
+\usepackage{transparent} % Permite cambiar la opacidad de las imágenes
+\usepackage{helvet}    % Usa una fuente tipo Helvetica (Sans-Serif) más parecida a la imagen
+\usepackage{fancyhdr}
+
+\usepackage{etoolbox}
+\usepackage{xurl}
+
+\usepackage{tikz} % El motor de dibujo
+
+\usepackage{hyperref}
+
+\usepackage[table]{xcolor} % Para los colores en las filas
+
+\usetikzlibrary{shadows}
+
+% Ajuste para que la cabecera tenga espacio suficiente para el logo
+\setlength{\headheight}{35pt}
+\setlength{\footskip}{43pt}
+\renewcommand{\familydefault}{\sfdefault} % Activa la fuente Sans-Serif por defecto
+
+% Estilo para código JSON
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{codeblue}{rgb}{0.0, 0.2, 0.6}
+\lstdefinelanguage{json}{
+    basicstyle=\normalfont\ttfamily\footnotesize,
+    backgroundcolor=\color{backcolour},
+    showstringspaces=false,
+    breaklines=true,
+}
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    inputencoding=utf8,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1,
+}
+
+\newcommand{\VersionActual}{1.0} 
+\newcommand{\FechaActual}{\today}

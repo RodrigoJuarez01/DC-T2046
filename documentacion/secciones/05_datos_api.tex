@@ -1,0 +1,316 @@
+\section{Modelo de Datos e Integración}
+
+\subsection{Estrategia de Datos}
+Para permitir la multi-agrupación dinámica se extraerá un \textit{Dataset Desnormalizado} desde Zoho Analytics.
+
+De tal forma que cada fila de la respuesta represente la unidad mínima de información (una línea de transacción), conteniendo todos los IDs relacionados.
+
+El microservicio de backend recibirá un set de datos que re-agrupará mediante operaciones de pivote en memoria según lo solicite el usuario.
+
+\subsection{Comportamiento de Vistas Dinámicas (Vinculación)}
+Aunque la visualización es flexible, el sistema respetará la integridad referencial y aritmética de los datos según el \textit{Eje} seleccionado.
+
+\subsubsection{Definición de Vistas y Totales}
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{3cm}|p{5cm}|p{5cm}|}
+        \hline
+        \rowcolor{gray!15} 
+        \textbf{Agrupación (Eje)} & \textbf{Cálculo de Totales} & \textbf{Uso Principal} \\ \hline
+        
+        \textbf{Por Factura} & Calcula el \textit{Saldo Insoluto} restando (Pagos + Notas de Crédito) al Total de la Factura. & Auditoría de Cobranza y cálculo de antigüedad de saldos. \\ \hline
+        
+        \textbf{Por Pago} & El total principal es el \textit{Monto del Depósito}. Los renglones hijos muestran la distribución de ese dinero. & Identificación de pagos no identificados o parcialmente aplicados. \\ \hline
+        
+        \textbf{Por Orden de Venta} & Sumariza el valor total del pedido (ODV), independientemente de si se facturó en una o múltiples exhibiciones. & Revisión de cumplimiento de entregas vs facturación. \\ \hline
+    \end{tabular}
+    \caption{Lógica de agrupación y cálculo según el eje solicitado.}
+\end{table}
+
+\subsubsection{Estructura Jerárquica de Datos (Árbol)}
+Para evitar la saturación visual, el sistema distingue entre nodos transaccionales y atributos informativos:
+
+\begin{itemize}
+    \item \textbf{Regla de Atributos:} Los detalles operativos (\textit{Productos, Guías de Envío, Direcciones}) se comportan como atributos de la Factura/ODV. No generan filas financieras independientes, sino que se visualizan como detalles expandibles.
+    \item \textbf{Regla de Jerarquía:} Solo las entidades que afectan el saldo contable (Facturas, Pagos, Notas de Crédito) generan niveles jerárquicos (renglones hijo).
+\end{itemize}
+
+Dependiendo de la configuración seleccionada, la jerarquía de estos nodos financieros se reconstruye así:
+
+\begin{description}
+    \item[1. Por Orden de Venta (Operativo)] \hfill \\
+    Enfoque en el pedido global.
+    \begin{itemize}
+        \item[] \small \textit{Jerarquía:} \textbf{ODV} $\rightarrow$ [ Facturas Asociadas $\rightarrow$ (Pagos, Créditos) ]
+    \end{itemize}
+
+    \item[2. Por Factura (Contable)] \hfill \\
+    Enfoque en el documento fiscal legal.
+    \begin{itemize}
+        \item[] \small \textit{Jerarquía:} \textbf{Factura} $\rightarrow$ [ Pagos Recibidos ] + [ Notas de Crédito ]
+    \end{itemize}
+
+    \item[3. Por Pago (Financiero)] \hfill \\
+    Enfoque inverso (del dinero al documento).
+    \begin{itemize}
+        \item[] \small \textit{Jerarquía:} \textbf{Pago Recibido} $\rightarrow$ [ Facturas Afectadas (Monto Cubierto) ]
+    \end{itemize}
+\end{description}
+
+\subsection{Diccionario de Datos y Reglas de Negocio}
+\label{subsubsec:diccionario_datos}
+A continuación, se detalla el diccionario de datos en la tabla \ref{tab:diccionario_datos}, se especifica el origen de los datos y si es suceptible a filtros, agrupaciones y a ser auto-ocultada.
+
+\textbf{Nota sobre Filtros:} La columna ''Filtro Global'' indica los criterios de búsqueda en servidor (Backend). El resto de columnas pueden filtrarse localmente en la interfaz.
+
+\begin{table}[H]
+    \centering
+    \scriptsize 
+    \renewcommand{\arraystretch}{1.4} 
+    \setlength{\tabcolsep}{3pt}        
+    
+    % Ajusté los anchos para acomodar la columna extra sin romper la tabla
+    \begin{tabular}{|p{2.8cm}|c|c|c|p{5.2cm}|}
+        \hline
+        \rowcolor{gray!15} 
+        \textbf{Dato Reporte} & \textbf{Filtro Global} & \textbf{Agrup.} & \textbf{Auto-Ocultar} & \textbf{Origen / Regla} \\ \hline
+        
+        % --- IDENTIFICACIÓN ---
+        \multicolumn{5}{|l|}{\textit{\textbf{--- Identificación ---}}} \\ \hline
+        Cliente (Razón Soc.) & \textbf{SÍ} & SÍ & NO & \textit{Remisión.} Dato histórico. \\ \hline
+        RFC Receptor & \textbf{SÍ} & SÍ & NO & \textit{Remisión.} \\ \hline
+        No. Orden Venta & NO & SÍ & NO & \textit{ODV.} Agrupable (Entregas parciales). \\ \hline
+        Fecha de ODV & \textbf{SÍ (Rango)} & NO & NO & \textit{ODV.} Fecha creación. \\ \hline
+        No. Remisión & NO & NO & NO & \textit{Invoice.} ID Principal. \\ \hline
+        Fecha Remisión & \textbf{SÍ (Rango)} & NO & NO & \textit{Invoice.} Fecha emisión. \\ \hline
+        
+        % --- LOGÍSTICA ---
+        \multicolumn{5}{|l|}{\textit{\textbf{--- Logística ---}}} \\ \hline
+        Fecha de Envío & \textbf{SÍ (Rango)} & NO & \textbf{SÍ} & \textit{Paquetes.} Fecha salida. \\ \hline
+        No. Guía & NO & NO & \textbf{SÍ} & \textit{Paquetes.} Se oculta si no hay guía. \\ \hline
+        Fecha de Entrega & \textbf{SÍ (Rango)} & NO & \textbf{SÍ} & \textit{Paquetes.} Fecha real. \\ \hline
+        Domicilio Entrega & NO & SÍ & \textbf{SÍ} & \textit{ODV.} Shipping Address. \\ \hline
+        
+        % --- ESTATUS Y FECHAS ---
+        \multicolumn{5}{|l|}{\textit{\textbf{--- Estatus y Fechas ---}}} \\ \hline
+        Estado Remisión & NO & SÍ & NO & \textit{Calculado.} Sin colores. \\ \hline
+        Fecha Vencimiento & \textbf{SÍ (Rango)} & NO & NO & \textbf{Regla:} Fecha Envío + Términos. \\ \hline
+        
+        % --- PRODUCTOS ---
+        \multicolumn{5}{|l|}{\textit{\textbf{--- Productos ---}}} \\ \hline
+        Detalle Partidas & NO & NO & NO & \textit{Items.} ''Código / Nombre / Piezas''. \\ \hline
+        
+        % --- FINANCIERO ---
+        \multicolumn{5}{|l|}{\textit{\textbf{--- Financiero ---}}} \\ \hline
+        Subtotal & NO & NO & NO & \textit{Invoice.} Antes de impuestos. \\ \hline
+        IVA & NO & NO & NO & \textit{Invoice.} Impuestos. \\ \hline
+        Total Factura & NO & NO & NO & \textit{Invoice.} Total neto. \\ \hline
+        Imp. Pagado & NO & NO & \textbf{SÍ} & \textit{Payments.} Suma aplicada. \\ \hline
+        Fecha de Pago & \textbf{SÍ (Rango)} & NO & \textbf{SÍ} & \textit{Payments.} Fecha aplicación. \\ \hline
+        Nota de Crédito & NO & NO & \textbf{SÍ} & \textit{Credits.} Solo estatus ''Closed'', el estatus 'Open' se despliega siempre. \\ \hline
+        Saldo a Favor & NO & NO & \textbf{SÍ} & \textit{Payments.} Importe ''Sin Utilizar''. \\ \hline
+        \textbf{Saldo Pendiente} & NO & NO & NO & \textit{Calculado.} (Total - Pagos - Créditos). \\ \hline
+    \end{tabular}
+    \caption{Diccionario de datos.}
+    \label{tab:diccionario_datos}
+\end{table}
+
+\vspace{0.2cm}
+\textbf{Leyenda de Comportamiento:}
+\begin{itemize}
+    \item \textbf{Filtro Global:} Criterios disponibles para consultar al servidor (Backend) y reducir el volumen de datos.
+    \item \textbf{Agrup. (Agrupación):} El campo puede usarse como encabezado para crear secciones con subtotales.
+    \item \textbf{Auto-Ocultar:} Inteligencia de interfaz. Si la columna viene vacía en \underline{todos} los registros consultados, la columna desaparece automáticamente para ahorrar espacio.
+\end{itemize}
+
+\subsection{Reglas de Inclusión por Estatus}
+Para garantizar la consistencia financiera y operativa del reporte, el sistema aplicará filtros basados en el ciclo de vida de cada transacción. A continuación se definen las transacciones a ser consideradas y cuáles serán excluidas del cálculo.
+
+\begin{table}[H]
+    \centering
+    \small 
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{3cm}|p{4.2cm}|p{3.8cm}|p{3.5cm}|}
+        \hline
+        \rowcolor{gray!15} 
+        \textbf{Módulo} & \textbf{Estatus Válidos (Se Incluyen)} & \textbf{Estatus Excluidos (Se Ignoran)} & \textbf{Motivo / Regla} \\ \hline
+        
+        \textbf{1. Facturas} & 
+        $\bullet$ Open (Abierta) \newline 
+        $\bullet$ Overdue (Vencida) \newline 
+        $\bullet$ Paid (Pagada) \newline 
+        $\bullet$ Partially Paid 
+        & 
+        $\bullet$ Void (Anulada) \newline 
+        $\bullet$ Draft (Borrador) 
+        & No representan una deuda real o legalmente válida. \\ \hline
+        
+        \textbf{2. Pagos} & 
+        $\bullet$ Received (Recibido) 
+        & 
+        $\bullet$ Void (Anulado) \newline 
+        $\bullet$ Refunded (Reemb.) 
+        & El dinero no ingresó o fue devuelto. \\ \hline
+        
+        \textbf{3. Notas de Crédito} & 
+        $\bullet$ Closed (Aplicada) \newline
+        $\bullet$ Open (Sin aplicar)
+        & 
+        $\bullet$ Void \newline 
+        $\bullet$ Draft 
+        & \textit{Regla:} En estado ''Open'' no restan del saldo de una factura, se muestran como ''Saldo a Favor'' disponible al pie. \\ \hline
+        
+        \textbf{4. Paquetes} & 
+        $\bullet$ Delivered (Entregado) 
+        & 
+        $\bullet$ Shipped (Enviado) \newline
+        $\bullet$ Not Shipped \newline 
+        $\bullet$ Returned 
+        & \textit{Regla SQL:} La deuda solo se reconoce cuando el cliente recibe la mercancía. \\ \hline
+        
+        \textbf{5. Órdenes (ODV)} & 
+        $\bullet$ Confirmed \newline 
+        $\bullet$ Closed 
+        & 
+        $\bullet$ Void \newline 
+        $\bullet$ Draft 
+        & Base de la agrupación. \\ \hline
+    \end{tabular}
+    \caption{Matriz de validación de transacciones.}
+    \label{tab:reglas_estatus}
+\end{table}
+
+\subsection{Lógica de Transformación y Cálculo (Business Logic)}
+Basado en la ingeniería inversa del estado de cuenta actual, el sistema replicará las siguientes reglas para asegurar la coincidencia de cifras:
+
+\begin{enumerate}
+    \item \textbf{Facturas consideradas:}
+    Una factura solo será elegible si el paquete asociado tiene estatus \texttt{Delivered}.
+    
+    \item \textbf{Definición de Periodos de Antigüedad:}
+    Los cortes de tiempo se calculan dinámicamente sumando días a la fecha actual:
+    \begin{itemize}
+        \item \textit{Corriente:} 1-35 días. \item \textit{Vencido 1:} 36-60 días.
+        \item \textit{Vencido 2:} 61-90 días. \item \textit{Castigo:} $ > 90 $ días.
+    \end{itemize}
+
+    \item \textbf{Lógica de Descripción Dinámica (Factura contra Remisión):}
+    El sistema determinará el tipo de documento basándose en la existencia del Folio Fiscal (UUID):
+    \begin{itemize}
+        \item \textit{Si tiene UUID:} Se etiqueta como ''Factura [Folio] - vence el [Fecha]''.
+        \item \textit{Si no tiene UUID:} Se etiqueta como ''Remisión [Folio] - vence el [Fecha]''.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Algoritmo de Construcción del Estado de Cuenta}
+A diferencia de un reporte estático, este módulo debe construir un \textit{Saldo Corriente Acumulado}. Para ello, el Backend (con la librería \textit{Pandas}) ejecutará el siguiente proceso de unificación en memoria, replicando la lógica de los \textit{UNION ALL} del sistema legado:
+
+\begin{enumerate}
+    \item \textbf{Unificación de Movimientos:} Se fusionarán en una sola línea de tiempo temporal cuatro fuentes de datos distintas:
+    \begin{itemize}
+        \item Facturas (Cargos +)
+        \item Pagos Recibidos (Abonos -)
+        \item Notas de Crédito Cerradas (Abonos -)
+        \item Reembolsos (Cargos + / Ajuste)
+    \end{itemize}
+    
+    \item \textbf{Ordenamiento Cronológico:}
+    En caso de que múltiples movimientos ocurran el mismo día, se aplicará la siguiente prioridad de ordenamiento para no romper el cálculo del saldo:
+    \begin{enumerate}
+        \item Emisión de Factura.
+        \item Aplicación de Pago.
+        \item Reembolso.
+        \item Nota de Crédito.
+    \end{enumerate}
+    
+    \item \textbf{Cálculo de Saldo Lineal:}
+    El sistema  recalculará el saldo final fila por fila:
+    \begin{quote}
+    $Saldo_{Actual} = Saldo_{Anterior} + (Cargos - Abonos)$
+    \end{quote}
+    Esto es necesario para replicar la columna ''Saldo'' del reporte actual, que varía históricamente en cada renglón.
+\end{enumerate}
+
+
+\subsection{Integración Técnica y Flujo de Datos}
+
+\subsubsection{Integración Widget $\rightarrow$ Catalyst}
+El Widget iniciará el proceso invocando al microservicio intermediario. Esta petición transfiere parámetros de negocio.
+
+\begin{itemize}
+    \item \textbf{Endpoint (Catalyst):} \texttt{POST /server/account\_statement\_func}
+    \item \textbf{Autenticación:} Token de sesión activo del usuario en Zoho Creator.
+\end{itemize}
+
+\paragraph{Payload de Solicitud (JSON)}
+
+El cuerpo de la petición incluye la configuración de filtros y, crucialmente, el \texttt{output\_format} que determina si el microservicio responderá con datos crudos (JSON) para la tabla o con un flujo de bytes (PDF/Excel) para descarga.
+
+\noindent 
+\begin{minipage}{\linewidth} 
+\begin{lstlisting}[language=json, caption=Solicitud desde el Widget (Polimórfica)]
+{
+  "request_type": "account_statement",
+  "output_format": "json",  // Opciones: "json", "pdf", "xlsx"
+  "filters": {
+    "date_range": { "start": "2025-01-01", "end": "2025-01-31" },
+    "customer_ids": ["12345"]
+  },
+  "view_configuration": {
+    "group_by": ["rfc_receptor", "payment_id"], 
+    "show_products": false
+  }
+}
+\end{lstlisting}
+\end{minipage}
+
+\paragraph{Respuesta Esperada}
+\begin{itemize}
+    \item \textbf{Caso JSON:} El servidor retorna \texttt{Content-Type: application/json} con la estructura de datos para popular la tabla de la interfaz.
+    \item \textbf{Caso PDF/Excel:} El servidor retorna \texttt{Content-Type: application/pdf} (o \texttt{vnd.ms-excel}) conteniendo el archivo binario generado y ser interpretado por el navegador como una descarga.
+\end{itemize}
+
+\subsubsection{Interfaz Catalyst $\rightarrow$ Zoho Analytics}
+El microservicio construirá dinámicamente la sentencia SQL e invocará al motor de Analytics.
+
+\begin{itemize}
+    \item \textbf{Endpoint:} 
+    \begin{itemize}
+        \item \texttt{POST https://analyticsapi.zoho.com/api/v2/workspace/\{WORKSPACE\_ID\}/sql}
+    \end{itemize}
+    \item \textbf{Headers:}
+    \begin{itemize}
+        \item \texttt{Authorization: Zoho-oauthtoken \{ACCESS\_TOKEN\}}
+    \end{itemize}
+    \item \textbf{Parámetros de Configuración:}
+    \begin{itemize}
+        \item \texttt{ZOHO\_OUTPUT\_FORMAT: JSON}
+        \item \texttt{ZOHO\_ERROR\_FORMAT: JSON}
+        \item \texttt{ZOHO\_API\_VERSION: 1.0}
+    \end{itemize}
+    \item \textbf{Cuerpo de la Petición (Payload):}
+        Se envía la consulta SQL cruda. El microservicio se encarga de inyectar el identificador del cliente de forma segura (sanitized injection) para restringir la visión de los datos.
+
+        \begin{minipage}{\linewidth} 
+        \begin{lstlisting}[
+            language=sql, 
+            frame=single, 
+            caption=Ejemplo de Construcción dinámica de la consulta SQL, % Agregué caption
+            label=lst:sql_query, % Agregué label para referenciar
+            basicstyle=\ttfamily\footnotesize, 
+            showstringspaces=false,           
+            keywordstyle=\color{blue}\bfseries,
+            commentstyle=\color{gray},
+            breaklines=true
+        ]
+        SELECT 
+            "Fecha Remision", "No. Remisión", "Total Factura", "Saldo Pendiente"
+        FROM "Matriz_Desnormalizada"
+        WHERE "ID Num Cliente" = 'LL-123'  
+        AND "Fecha Remision" BETWEEN '2025-01-01' AND '2025-01-31'
+        \end{lstlisting}
+        \end{minipage}
+\end{itemize}

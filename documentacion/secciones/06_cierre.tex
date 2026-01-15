@@ -1,0 +1,164 @@
+\section{Criterios de Aceptación}
+Para considerar el requerimiento como completado, el entregable debe cumplir con:
+
+\subsection{Exactitud y Negocio}
+\begin{enumerate}
+    \item \textbf{Conciliación de Saldos:} La suma de la columna \textit{Saldo Insoluto} en el reporte debe coincidir con el saldo mostrado en el reporte de Estado de Cuenta actual al corte de la misma fecha (tolerancia de $\$0.01$ por redondeos).
+    \item \textbf{Integridad de Filtros:} Si se filtra por un Rango de Fechas específico, el cálculo del saldo inicial debe ser correcto para que el saldo final cuadre.
+\end{enumerate}
+
+\subsection{Formatos y Entregables}
+\begin{enumerate}
+    \item \textbf{Excel (.xlsx):} El archivo exportado debe mantener los tipos de datos correctos para permitir sumas manuales por parte del usuario. Los montos negativos deben formatearse en color rojo.
+    \item \textbf{PDF (.pdf):} El documento debe incluir obligatoriamente los datos fiscales del emisor y receptor. Si la tabla es muy ancha, el contenido no debe cortarse (ajuste de escala o salto de página ordenado).
+\end{enumerate}
+
+\subsection{Rendimiento y Usabilidad}
+\begin{enumerate}
+    \item \textbf{Tiempo de Respuesta (Pantalla):} La carga inicial de datos en el widget no debe exceder los 7 segundos para consultas promedio (300 registros).
+    \item \textbf{Tiempo de Respuesta (Exportación):} La generación del archivo Excel no debe tomar más de 4 segundos para reportes de hasta 500 filas.
+    \item \textbf{Manejo de Vacíos:} Si la consulta no arroja resultados, el sistema debe mostrar un mensaje ("No se encontraron datos") en lugar de una tabla vacía o un error de código.
+\end{enumerate}
+
+\section{Riesgos y Supuestos}
+
+\subsection{Riesgos Identificados y Mitigación}
+\begin{itemize}
+    \item \textbf{Latencia de Sincronización:} 
+    Al consumir datos desde Zoho Analytics, existe un desfase natural de aproximadamente 2 horas respecto a la operación en tiempo real en Zoho Books.
+    \begin{itemize}
+        \item \textit{Mitigación:} Se incluirá una etiqueta visible en el reporte: "Información actualizada al: [Fecha/Hora aproximada de Última Sincronización Analytics]".
+    \end{itemize}
+    
+    \item \textbf{Límites de API:} 
+    La solución depende de las cuotas de API de Zoho Catalyst y Zoho Analytics. Un uso masivo concurrente podría agotar los créditos diarios.
+    % \begin{itemize}
+    %     \item \textit{Mitigación:} Implementación de caché de corta duración (5 minutos) para evitar re-consultar el mismo reporte múltiples veces consecutivas.
+    % \end{itemize}
+
+    \item \textbf{Cambios en Origen de Datos:} 
+    Si se agregan nuevos campos personalizados obligatorios en Zoho Books, estos no aparecerán automáticamente en el reporte hasta que se actualice manualmente la consulta SQL en Analytics.
+\end{itemize}
+
+\subsection{Supuestos Operativos}
+\begin{itemize}
+    \item \textbf{Entorno de Ejecución:} El navegador de los usuarios finales permite la ejecución de JavaScript moderno (ES6+) y no bloquea ventanas emergentes (necesarias para la descarga de archivos).
+    \item \textbf{Persistencia:} No se requiere almacenamiento histórico de los reportes generados.
+    % \item \textbf{Acceso a Datos:} Se asume que el usuario que ejecuta el Widget tiene permisos de lectura sobre el módulo de "Contactos" y "Facturas" en el CRM; de lo contrario, la API retornará error de acceso denegado.
+\end{itemize}
+
+\subsection{Restricciones Técnicas y Volumetría}
+\begin{itemize}
+    \item \textbf{Volumen Transaccional en UI:} El diseño de ''Visualización Continua'' está optimizado para periodos con un volumen estándar de operación (hasta 500 registros por consulta). 
+    \item \textbf{Degradación de UX:} En caso de exceder los 1,000 registros en una sola vista, el sistema seguirá funcionando, pero el usuario experimentará una degradación perceptible en la fluidez del desplazamiento (scroll) debido a la carga en el DOM del navegador.
+    \item \textbf{Zonas horarias:} Todas las fechas se procesarán y mostrarán respetando la zona horaria configurada en la organización de Zoho, ignorando la zona horaria local de la computadora del usuario para evitar discrepancias contables.
+\end{itemize}
+
+\subsection{Riesgos Técnicos Específicos (Backend)}
+\begin{itemize}
+    \item \textbf{Discrepancia de saldos por redondeos:} 
+    El reporte actual utiliza funciones de base de datos SQL. Al migrar el cálculo de saldos a Python, existe un riesgo de discrepancias menores ($<\$0.01$) por el manejo de puntos flotantes.
+    % \begin{itemize}
+    %     \item \textit{Mitigación:} Se utilizará la librería \texttt{decimal} de Python en lugar de \texttt{float} estándar para garantizar precisión financiera.
+    % \end{itemize}
+    
+    \item \textbf{Integridad de la Línea de Tiempo:} 
+    El algoritmo asume que la secuencia de captura (Factura $\rightarrow$ Pago) es cronológica. Si existen errores históricos de captura (ej. Pago con fecha anterior a la Factura), el ''Saldo Acumulado'' en esos renglones específicos podría mostrar comportamientos visuales atípicos (saldos negativos temporales), aunque el saldo final matemático sea correcto.
+\end{itemize}
+
+\section{Anexos}
+
+\subsection{Documentación de Referencia}
+Recursos técnicos oficiales consultados para la construcción de la lógica de negocio, reglas de filtrado y extracción de datos:
+
+\begin{itemize}
+    \item \textbf{Zoho Analytics API - Export V2 (SQL):} \\
+    Documentación para la ejecución de consultas SQL dinámicas y obtención de respuestas en formato JSON. \\
+    \url{https://www.zoho.com/analytics/api/v2/#export-data-sql}
+
+    \item \textbf{Zoho Books API - Invoices:} \\
+    Referencia de los estados (\textit{status}) de facturación y cálculo del balance del documento. \\
+    \url{https://www.zoho.com/books/api/v3/invoices/}
+
+    % \item \textbf{Zoho Books API - Packages:} \\
+    % Consulta de estados de entrega para la validación de la regla de reconocimiento de deuda (\textit{Delivered status}). \\
+    % \url{https://www.zoho.com/books/api/v3/packages/}
+
+    \item \textbf{Zoho Books API - Credit Notes:} \\
+    Lógica para el manejo de saldos a favor y su aplicación sobre facturas vivas. \\
+    \url{https://www.zoho.com/books/api/v3/credit-notes/#overview}
+
+    \item \textbf{Zoho Books API - Payments Received:} \\
+    Endpoint utilizado para la consulta de pagos y conciliación de abonos. \\
+    \url{https://www.zoho.com/books/api/v3/customer-payments/#overview}
+\end{itemize}
+
+\section{Glosario de Términos Técnicos}
+A continuación se definen los conceptos clave, componentes y tecnologías referenciados a lo largo de este documento técnico.
+
+\begin{description}
+    \item[Consultas Analíticas Agregadas] 
+    Procesos de base de datos ejecutados en Zoho Analytics que realizan cálculos matemáticos (sumas, promedios, conteos) sobre grandes volúmenes de registros antes de devolver el resultado, optimizando el rendimiento frente a cálculos en el cliente.
+
+    \item[Consultas Condicionales] 
+    Construcción dinámica de sentencias SQL en el backend (Python) donde las cláusulas de filtrado (`WHERE`) se agregan o eliminan en tiempo de ejecución basándose en los parámetros recibidos desde la interfaz (ej. filtrar por fecha solo si el usuario seleccionó un rango).
+
+    \item[Dataset Desnormalizado] 
+    Estructura de datos tabular resultante donde se han unificado múltiples fuentes (Facturas, Pagos, Notas). A diferencia de un modelo normalizado relacional, aquí se acepta la redundancia de datos (ej. repetir el nombre del cliente en cada fila) para agilizar la lectura y exportación.
+
+    \item[Distribución de Panel Lateral (Master-Detail)] 
+    Patrón de interfaz de usuario donde, al hacer clic en un registro de la tabla principal (Maestro), los detalles se despliegan en un contenedor deslizante desde el borde derecho, evitando la recarga de página o la pérdida del contexto de navegación.
+
+    \item[Eje (Contexto de Negocio)] 
+    Entidad principal sobre la cual se estructura la agrupación visual del reporte. Dependiendo de la configuración del cliente, el ''Eje'' puede ser la \textit{Factura} (mostrando sus pagos anidados), la \textit{Orden de Venta} (agrupando múltiples facturas) o el \textit{Pago} (mostrando qué facturas cubrió).
+
+    \item[Estados de Cuenta] 
+    Documento financiero dinámico que refleja la historia transaccional de un cliente en un periodo específico. En este sistema, no es un archivo estático, sino una reconstrucción lógica de saldos acumulados (Ledger) calculados en tiempo real.
+
+    \item[Headers Fijos (Sticky Headers)] 
+    Técnica de diseño UI donde los encabezados de la tabla permanecen visibles en la parte superior del área de visualización mientras el usuario hace scroll vertical a través de los datos, facilitando la lectura de columnas largas.
+
+    \item[JOINs] 
+    Operación SQL utilizada para enriquecer los datos transaccionales. En este proyecto, se utilizan `LEFT JOIN` para vincular IDs numéricos con sus etiquetas legibles almacenadas en tablas maestras.
+
+    \item[UNION ALL] 
+    Operador SQL que permite combinar los resultados de múltiples consultas (Facturas, Pagos, Notas de Crédito) en un solo conjunto de resultados vertical, manteniendo todos los registros (incluyendo duplicados si los hubiera) para garantizar la integridad contable.
+
+    \item[Paginación] 
+    Método de optimización que consiste en dividir el conjunto de resultados en bloques discretos (ej. 50 registros por página) para reducir la carga de memoria en el navegador y el ancho de banda.
+
+    \item[Pandas] 
+    Librería de Python de alto rendimiento utilizada en el microservicio para la manipulación de estructuras de datos. Es la responsable de ejecutar el algoritmo de \textit{Running Balance} (saldo acumulado) y el ordenamiento cronológico estricto.
+
+    \item[Plantilla de Impresión] 
+    Estructura HTML/CSS predefinida que actúa como molde para la generación de documentos PDF. Contiene los logotipos, tipografías corporativas y maquetación fija, sobre la cual se inyectan los datos variables del Estado de Cuenta.
+
+    \item[REST (Representational State Transfer)] 
+    Estilo de arquitectura de software utilizado para la comunicación entre el Widget (Frontend) y Catalyst (Backend). Se basa en el uso de verbos HTTP estándar (GET, POST) y cargas útiles en formato JSON.
+
+    \item[Spinner de Carga] 
+    Indicador visual animado que informa al usuario que una operación asíncrona (como la consulta de datos al servidor o la generación de un PDF) está en proceso, bloqueando interacciones prematuras para evitar errores.
+    
+    \item[Visualización Condicional] 
+    Lógica de interfaz que determina la visibilidad o estilo de un elemento basado en reglas de negocio.
+
+    \item[Zoho Analytics] 
+    Plataforma de Business Intelligence que actúa como el ''Almacén de Datos'' y motor SQL del sistema. Contiene la réplica sincronizada de los datos financieros de Zoho Books.
+
+    \item[Zoho Books] 
+    Sistema ERP (Enterprise Resource Planning). Es el origen de donde nacen todas las transacciones (Facturas, Pagos) que alimentan el reporte.
+
+    \item[Zoho Catalyst] 
+    Plataforma de desarrollo Serverless que aloja la lógica de negocio (Backend). Actúa como intermediario seguro, ejecutando el código Python, conectándose a Analytics y generando los archivos PDF/Excel.
+
+    \item[Zoho Creator] 
+    Plataforma Low-Code que aloja el Widget (Frontend). Provee el contexto de autenticación, la seguridad de acceso y el marco visual donde interactúa el usuario final.
+
+    \item[Latencia de Sincronización:] Tiempo de desfase natural (máximo 2 horas) entre la captura de un movimiento en Zoho Books (origen) y su disponibilidad en este reporte. 
+
+    \item[Saldo Insoluto:] Cálculo aritmético dinámico realizado por el sistema: $(Total Facturado - Pagos Aplicados - Notas de Crdito)$. Representa la deuda real de un documento específico.
+
+
+    \item[Widget:] El componente de frontend desarrollado (HTML/JS) que vive incrustado dentro de la interfaz de Zoho, encargado de capturar los filtros del usuario e invocar al microservicio en Catalyst.
+
+\end{description}
