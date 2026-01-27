@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1768435251.66889 "main.tex" "output/main.pdf" "main" 1768435259.93793 0
+["pdflatex"] 1769541977.41663 "main.tex" "output/main.pdf" "main" 1769541980.28138 0
   "/etc/texmf/web2c/texmf.cnf" 1765841611.42368 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -29,6 +29,8 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm" 1136768653 1124 6c73e740cf17375f03eec0ee63599741 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1136768653 1120 8b7d695260f3cff42e636090a8002094 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmtt12.tfm" 1136768653 772 9a936b7f5e2ff0557fce0f62822f0bbf ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb" 1248133631 24252 1e4e051947e12dfb50fee0b7f4e26e3a ""
   "/usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb" 1136849748 35941 f27169cc74234d5bd5e4cca5abafaabb ""
   "/usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb" 1136849748 44648 23115b2a545ebfe2c526c3ca99db8b95 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb" 1136849748 48169 b4fd9d908b9ee8c65d4305ad39071c5e ""
@@ -188,12 +190,13 @@
   "imagenes/logo_cliente.png" 1765916608.24824 33396 81cc59e5445bc5f819f6a9b0b0cfdca3 ""
   "imagenes/logo_empresa_02.png" 1765915596.96922 28152 423258e0c313abaf4dabbea79ece2785 ""
   "imagenes/logo_empresa_04.png" 1765918189.57154 2211 6c416a0d157e26c6a1e1654b1b3945a1 ""
-  "main.tex" 1768435135.57841 2382 dd46fd8319e8c4939061a389e22a1192 ""
-  "output/main.aux" 1768435258.54157 1415 d91d33a921573d83e22e32faf33cac2c "pdflatex"
-  "output/main.out" 1768435258.56383 1312 49254f8b97fe897721297340ff006cd8 "pdflatex"
-  "output/main.toc" 1768435258.59682 733 0dfa2331f900a35660643ab86759b472 "pdflatex"
+  "main.tex" 1769541927.95956 2380 b9ae0b401d3a9e901d419e8ad8d69381 ""
+  "output/main.aux" 1769541979.89221 2279 99cba8e1549085c18ace3efac8b93cd7 "pdflatex"
+  "output/main.out" 1769541979.90556 2879 e356d1458ed50e9b6a4ca65875fc09e3 "pdflatex"
+  "output/main.toc" 1769541979.91192 1351 f52a5518c2efaf8572d3efe855ade0d4 "pdflatex"
   "secciones/00_informacion.tex" 1768434987.62996 1440 b1c73ff93de232940ac56a2f02609fc5 ""
   "secciones/01_descripcion.tex" 1768435240.81667 4535 b2ea53b9a55e524103e313b81b4c8378 ""
+  "secciones/02_funcionales.tex" 1769541922.51062 4116 fdd880beeca0b46c86741fcbf20257ee ""
   (generated)
   "output/main.aux"
   "output/main.log"

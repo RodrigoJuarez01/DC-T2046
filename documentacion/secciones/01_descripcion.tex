@@ -1,52 +1,51 @@
 \section{Descripción del Requerimiento}
 
 \subsection{Introducción}
-El presente documento detalla los requerimientos para el desarrollo de una herramienta de integración de datos entre el sistema de punto de venta \textbf{Contpaqi Comercial} y la plataforma administrativa \textbf{Zoho Books}. 
 
-El objetivo central del proyecto es automatizar la ingesta de información de ventas minoristas, garantizando que las operaciones registradas en los puntos de venta físicos (Farmacias) se reflejen de manera íntegra, fiscal y contable dentro del ERP central (Zoho Books), facilitando así los procesos de conciliación financiera y control de inventarios.
+El objetivo del requerimiento es automatizar la ingesta de información del registro de ventas minoristas, para garantizar que las operaciones registradas en puntos de venta físicos (Farmacias) se reflejen dentro Zoho Books, el objetivo de faciltar los procesos de conciliación financiera y control de inventarios.
 
 \subsection{Contexto y Problemática Actual}
 Actualmente, la organización opera bajo un modelo distribuido donde:
 \begin{itemize}
-    \item La comercialización al público general se realiza mediante el sistema \textbf{Contpaqi}, el cual gestiona la emisión de facturas, tickets y cortes de caja en las sucursales.
-    \item La administración financiera y contable central reside en \textbf{Zoho One (Zoho Books)}.
+    \item La comercialización al público general se realiza mediante el sistema \textit{Contpaqi}, el cual gestiona la emisión de facturas, tickets y cortes de caja en las farmacias.
+    \item La administración financiera y contable reside en \textit{Zoho Books}.
 \end{itemize}
 
-Existe una desconexión operativa entre ambos sistemas, lo que impide visualizar en Zoho Books los ingresos reales generados en las sucursales. Esto genera dificultades críticas para el departamento de contabilidad al momento de realizar la \textbf{conciliación bancaria}, ya que no existe un vínculo digital entre los depósitos bancarios (efectivo y terminales) y las ventas que los originaron.
+Existe una desconexión operativa entre ambos sistemas, lo que impide visualizar en Zoho Books los ingresos reales generados en las farmacias. Además, implica que la \textit{conciliación bancaria} se tenga que realizar manualmente, sin llevar un registro de inventario dentro de Books por artículo.
 
-Adicionalmente, se requiere que las sucursales operen bajo un esquema de \textbf{Almacenes Independientes} dentro de Zoho, permitiendo que la importación de ventas descuente correctamente las existencias del inventario asignado a cada farmacia.
+Por ello, se requiere que las sucursales operen bajo un \textit{esquema de almacenes} dentro de Books, permitiendo que la importación de ventas descuente correctamente las existencias del inventario asignado a cada farmacia.
 
 \subsection{Objetivos del Proyecto}
 
 \subsubsection{Objetivo General}
-Implementar un mecanismo de importación basada en archivos (Layout/Excel) que procese el reporte de ventas de Contpaqi y genere automáticamente las transacciones correspondientes en Zoho Books, asegurando la trazabilidad financiera y el ajuste de inventarios.
+Implementar un mecanismo de importación basada en archivos (excel) que procese el reporte de ventas de Contpaqi y genere automáticamente las transacciones correspondientes en Zoho Books.
 
 \subsubsection{Objetivos Específicos}
 \begin{enumerate}
-    \item \textbf{Conciliación Bancaria Automatizada:} Permitir la identificación clara de los flujos de efectivo y tarjetas mediante la segregación de clientes por método de pago, facilitando el cruce ("Match") con los estados de cuenta bancarios.
-    \item \textbf{Integridad de Inventarios Multi-Almacén:} Asegurar que cada venta importada descuente existencias del almacén virtual correspondiente a la sucursal (Farmacia) emisora.
-    \item \textbf{Espejo de Información Fiscal:} Reflejar en Zoho Books la información fiscal generada en Contpaqi (Folios, UUIDs, RFCs de clientes facturados) sin duplicar el timbrado ante el SAT.
-    \item \textbf{Eficiencia Operativa:} Reducir la carga manual de captura de datos y mitigar errores humanos mediante la validación automática de la estructura del archivo de origen.
+    \item \textbf{Facilitar conciliación bancaria:} Segregar los clientes por método de pago (Transferencia, efectivo y crédito) para facilitar la conciliación con los estados de cuenta bancarios.
+    \item \textbf{Registro de inventarios:} Asegurar que cada venta importada descuente existencias del almacén correspondiente a la sucursal (Farmacia) emisora.
+    \item \textbf{Registro fiscal:} Reflejar en Zoho Books la información fiscal registrada en Contpaqi (Folios, UUIDs, RFCs de clientes facturados, etc).
+    \item \textbf{Automatizar el proceso:} Reducir la carga manual de captura de datos y mitigar errores humanos mediante la validación automática de la estructura del archivo de origen.
 \end{enumerate}
 
 \subsection{Alcance del Proyecto}
 La solución abarcará los siguientes puntos clave:
 \begin{itemize}
-    \item \textbf{Fuente de Datos:} Procesamiento de archivos planos (Excel/.csv) exportados desde Contpaqi Comercial.
-    \item \textbf{Gestión de Transacciones:} Creación automática de Facturas de Venta (\textit{Invoices}) y Pagos Recibidos (\textit{Customer Payments}) en Zoho Books.
+    \item \textbf{Fuente de Datos:} Procesamiento de archivos planos (excel/.csv) exportados desde Contpaqi.
+    \item \textbf{Gestión de Transacciones:} Creación automática de Facturas y Pagos Recibidos en Zoho Books.
     \item \textbf{Lógica de Negocio:} 
     \begin{itemize}
         \item Asignación dinámica de Almacenes según el origen del archivo.
-        \item Aplicación de criterio FIFO (Primeras Entradas, Primeras Salidas) para la asignación de lotes de productos, dado que el origen no especifica el lote.
-        \item Clasificación de clientes según su método de pago (Efectivo vs. Tarjetas) para direccionar los fondos a las cuentas contables correctas (Caja vs. Bancos).
+        \item Aplicación de criterio FIFO (primeras entradas, primeras salidas) para la asignación de lotes de productos, dado que el origen no especifica el lote.
+        % \item Clasificación de clientes según su método de pago (Efectivo vs. Tarjetas) para direccionar los fondos a las cuentas contables correctas (Caja vs. Bancos).
     \end{itemize}
-    \item \textbf{Frecuencia:} El sistema estará diseñado para soportar cargas periódicas (ej. semanales) con un volumen estimado inicial de 50 registros por lote.
+    \item \textbf{Frecuencia:} El sistema estará diseñado para soportar cargas periódicas con un volumen estimado inicial de 70 registros por lote.
 \end{itemize}
 
-\subsection{Exclusiones}
-Queda fuera del alcance de esta fase del proyecto:
-\begin{itemize}
-    \item La modificación de los procesos de venta en mostrador (el personal seguirá operando en Contpaqi).
-    \item La integración en tiempo real (API directa) con Contpaqi (la solución es asíncrona basada en archivos).
-    \item La gestión de reabastecimiento o compras (Procurement) dentro de esta herramienta de importación.
-\end{itemize}
+% \subsection{Exclusiones}
+% Queda fuera del alcance de esta fase del proyecto:
+% \begin{itemize}
+%     \item La modificación de los procesos de venta en mostrador (el personal seguirá operando en Contpaqi).
+%     \item La integración en tiempo real (API directa) con Contpaqi (la solución es asíncrona basada en archivos).
+%     \item La gestión de reabastecimiento o compras (Procurement) dentro de esta herramienta de importación.
+% \end{itemize}

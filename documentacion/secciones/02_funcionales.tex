@@ -1,84 +1,43 @@
 \section{Requerimientos Funcionales}
 
-\subsection{Generación y Filtros}
-\begin{enumerate}
-    \item \textbf{Búsqueda y Generación:} El usuario podrá generar el estado de cuenta seleccionando un cliente mediante una búsqueda (\textit{ID Num Cliente}, Razón Social o RFC).
-    \item \textbf{Generación de Reporte:} El usuario podrá generar el estado de cuenta posterior al selector de filtros y agrupaciones.
-    \item \textbf{Nivel de Detalle (Productos):} Se incluirá un control opcional (checkbox) para ''Mostrar Detalle de Partidas''. 
-    \begin{itemize}
-        \item \textit{Desactivado:} Muestra un renglón por factura (resumido).
-        \item \textit{Activado:} Desglosa los productos o servicios dentro de la tabla o en una columna concatenada (según volumen de datos).
-    \end{itemize}
-    \item \textbf{Limpieza Automática:} El sistema detectará columnas con valores vacíos y las ocultará automáticamente del reporte final.
-\item \textbf{Agrupación Dinámica:} Posibilidad de agrupar las facturas por \textit{Dirección de Envío} o \textit{RFC} calculando subtotales por grupo.
-\end{enumerate}
+Esta sección describe los comportamientos que el sistema debe tener para cumplir con los objetivos de conciliación e integración de inventarios.
 
-\subsection{Modos de Visualización}
-El sistema permitirá cambiar el criterio de agrupación principal (Eje) para adaptar el análisis a diferentes contextos operativos:
-
-\begin{enumerate}
-    \item \textbf{Por Factura (Enfoque Contable):} 
-    \begin{itemize}
-        \item \textit{Eje Principal:} Factura / Remisión.
-        \item \textit{Objetivo:} Determinar saldos insolutos y antigüedad de deuda por documento fiscal individual.
-    \end{itemize}
-    
-    \item \textbf{Por Pago (Enfoque Financiero):}
-    \begin{itemize}
-        \item \textit{Eje Principal:} Pago Recibido (Depósito).
-        \item \textit{Objetivo:} Conciliación bancaria y revisión de la dispersión de un pago hacia múltiples facturas.
-    \end{itemize}
-    
-    \item \textbf{Por Orden de Venta (Enfoque Operativo):}
-    \begin{itemize}
-        \item \textit{Eje Principal:} Orden de Venta (ODV).
-        \item \textit{Objetivo:} Trazabilidad completa del ciclo de venta, agrupando entregas parciales y facturación bajo un mismo pedido.
-    \end{itemize}
-\end{enumerate}
-
-\subsection{Agrupación Multinivel}
-El motor de procesamiento permitirá agrupaciones jerárquicas anidadas (ej. Agrupar por \textit{RFC}, y dentro de cada RFC agrupar por \textit{Dirección de envío}).
-
-\subsection{Gestión de Columnas y Datos}
-Se definen las siguientes reglas para la manipulación de la información en pantalla y reportes:
-
-\begin{enumerate}
-    \item \textbf{Selector de Columnas (Manual):} El usuario dispondrá de un menú ''Mostrar/Ocultar'' para desplegar columnas específicas según su necesidad, adicional a la función de ocultar columnas automáticamente.
-    \item \textbf{Diccionario de Comportamiento:} Se anexa en la sección de Datos \ref{subsubsec:diccionario_datos} la tabla detallada de campos disponibles, especificando cuáles funcionan como filtros, cuáles son agrupadores y cuáles son candidatos a ocultarse automáticamente.
-\end{enumerate}
-
-\subsection{Lógica de Visualización (Frontend)}
-El Widget aplicará las siguientes reglas sobre el set de datos recibido:
-\begin{enumerate}
-    \item \textbf{Colapsado de Columnas:} El sistema detectará automáticamente las columnas que tengan valor nulo en la totalidad de la consulta y las ocultará.
-    \item \textbf{Visualización Continua (Scroll):} Se desplegarán todos los registros del periodo en una sola vista vertical para facilitar la lectura de totales, eliminando la necesidad de paginación visual. 
-    \item \textbf{Indicadores Visuales:} 
-    \begin{itemize}
-        \item Saldos a favor (negativos) se resaltarán en color distintivo.
-        \item Facturas vencidas se marcarán con un indicador visual de alerta.
-    \end{itemize}
-\end{enumerate}
-
-\subsection{Exportación de Documentos}
-Los archivos descargables tendrán un formato estático y formal:
-
+\subsection{RF-01: Carga y Procesamiento de Archivos}
+El sistema debe proveer una interfaz para la carga de archivos de datos provenientes de Contpaqi.
 \begin{itemize}
-    \item \textbf{Excel (.xlsx):} Contendrá los datos filtrados, agrupados y estilizados.
-    \item \textbf{PDF (.pdf):} Se generará utilizando una \textit{Plantilla de Impresión} dedicada, con las siguientes consideraciones: 
-    \begin{itemize}
-        \item \textbf{Formato:} Incluirá encabezado con logotipo oficial, Datos Fiscales del Emisor y del Cliente seleccionado, y Pie de página con numeración.
-        \item \textbf{Restricción de Ancho:} En caso de requerirlo, el reporte se generará en orientación horizontal. Debido a las limitaciones físicas del tamaño carta/A4, si el usuario selecciona un número excesivo de columnas, el sistema ajustará automáticamente el tamaño de la fuente para intentar ajustar el contenido, pudiendo afectar la legibilidad.
-    \end{itemize}
+    \item \textbf{RF-01.1:} El sistema debe permitir la carga de archivos en formato \texttt{.xls}, \texttt{.xlsx} o \texttt{.csv}.
+    \item \textbf{RF-01.2:} El sistema debe validar la estructura del archivo (cabeceras correctas) antes de iniciar el procesamiento.
+    \item \textbf{RF-01.3:} El sistema debe agrupar los registros basándose en el identificador único de la venta (UUID o Folio Interno) para reconstruir la factura completa con sus múltiples líneas de productos.
 \end{itemize}
 
-\subsection{Procesamiento de Datos}
+\subsection{RF-02: Lógica de Inventarios y Lotes (FIFO)}
+Dado que el sistema origen no especifica los lotes de los productos vendidos, la integración debe gestionar la salida de inventario de manera inteligente.
 \begin{itemize}
-    \item \textbf{Consolidación de Información:} El sistema consultará una vista materializada en \textit{Zoho Analytics} que ya contiene la relación pre-procesada entre Facturas, Pagos, Notas de Crédito y Guías de Envío.
-    \item \textbf{Procesamiento de Información:} El sistema agrupará y desplegará datos dependiendo de las opciones seleccionadas por el usuario.
-    \item \textbf{Latencia Aceptada:} Se establece que la información tendrá un desfase de sincronización estándar (aproximadamente 2 horas), priorizando la estabilidad del sistema y evitando errores de concurrencia en Zoho Books.
+    \item \textbf{RF-02.1:} El sistema debe identificar el Almacén de Zoho correspondiente según la sucursal emisora del archivo.
+    \item \textbf{RF-02.2:} Para cada producto con seguimiento de lote, el sistema debe consultar las existencias disponibles en dicho almacén.
+    \item \textbf{RF-02.3:} El sistema debe aplicar automáticamente el algoritmo \textbf{FIFO (First-In, First-Out)}, asignando a la factura los lotes con fecha de caducidad más próxima o fecha de creación más antigua hasta cubrir la cantidad vendida.
+    \item \textbf{RF-02.4:} Si no hay stock suficiente en los lotes disponibles para cubrir la venta, el sistema debe reportar un error específico y no procesar esa factura para evitar inventarios negativos inconsistentes.
 \end{itemize}
 
-% \subsection{Reglas de Negocio}
-%     \begin{itemize}
-%         \item \textbf{Cálculo de Saldos:} Saldo Insoluto = (Total Factura - Notas de Crédito Aplicadas - Pagos Recibidos).
-%     \end{itemize}
+\subsection{RF-03: Gestión de Clientes y Tesorería}
+Para facilitar la conciliación bancaria, el sistema clasificará las transacciones según su flujo financiero.
+\begin{itemize}
+    \item \textbf{RF-03.1:} El sistema debe leer el campo "Forma de Pago" del archivo origen.
+    \item \textbf{RF-03.2 - Ventas en Efectivo:} Si la forma de pago corresponde a Efectivo (Clave SAT 01), la factura se asignará a un "Cliente Genérico de Efectivo" y se generará automáticamente un pago asociado a la cuenta contable de Caja.
+    \item \textbf{RF-03.3 - Ventas con Tarjeta:} Si la forma de pago corresponde a Tarjeta (Claves 04, 28, etc.), la factura se asignará a un "Cliente Genérico de Tarjetas" y se generará un pago asociado a la cuenta contable de Banco (o Tránsito).
+    \item \textbf{RF-03.4 - Clientes Nominativos:} Si el registro contiene un RFC válido diferente al genérico, el sistema debe asignar la venta a un cliente específico, manteniendo la lógica de pago mencionada anteriormente.
+\end{itemize}
+
+\subsection{RF-04: Generación de Documentos en Zoho Books}
+\begin{itemize}
+    \item \textbf{RF-04.1:} El sistema debe crear Facturas de Venta (\textit{Invoices}) en estado "Enviado/Abierto" para afectar contabilidad e inventarios inmediatamente.
+    \item \textbf{RF-04.2:} Las facturas generadas NO deben configurarse para timbrado automático (CFDI), ya que son un reflejo de documentos ya fiscalizados en el sistema externo.
+    \item \textbf{RF-04.3:} El sistema debe inyectar el Folio Fiscal (UUID) original en un campo personalizado o nota de la factura para mantener la trazabilidad.
+\end{itemize}
+
+\subsection{RF-05: Retroalimentación y Reportes}
+\begin{itemize}
+    \item \textbf{RF-05.1:} El sistema debe mostrar una barra de progreso o indicador visual durante el procesamiento del archivo.
+    \item \textbf{RF-05.2:} Al finalizar, se debe presentar un resumen de la operación indicando: Total de registros procesados con éxito y Total de registros fallidos.
+    \item \textbf{RF-05.3:} En caso de errores (ej. SKU no encontrado, falta de stock), el sistema debe permitir descargar un log detallando la fila del Excel y la causa del error.
+\end{itemize}
