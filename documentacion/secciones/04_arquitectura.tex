@@ -1,53 +1,38 @@
 \section{Arquitectura de la Solución}
 
-Se ha optado por una arquitectura basada en \textit{Consultas Analíticas Agregadas} para disminuir el tiempo de respuesta y errores de concurrencia en la API de Zoho Books.
+A continuación se detalla la arquitectura de arquitectura de datos y configuración, se prioriza la no intervención de desarrollo para cambios operativos menores.
 
-\subsection{Diagrama de Secuencia}
+\subsection{Matriz de Configuración Externa}
+El sistema no contendrá matrices de valores dentro del código fuente para las relaciones de negocio. En su lugar, consultará dinámicamente tablas de configuración alojadas en Zoho Analytics:
 
-En la figura \ref{fig:secuencia_arquitectura} se define la arquitectura mediante un diagrama de secuencia, dicha arquitectura involucra la obtención de datos usando \textit{Zoho Analytics}, para posteriomente hacer la agrupación y procesamiento de datos usando \textit{Zoho Catalyst}. Finalmente, se desplegará el resultante por medio de un widget incrustado en \textit{Zoho Creator}. La comunicación entre las plataformas se haría mediante peticiones \textit{REST}. 
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{./imagenes/diagrama_de_secuencia_03.png} 
-    \caption{Diagrama de secuencia: Interacción entre el Widget, Catalyst y Analytics para flujos de consulta y generación de archivos.}
-    \label{fig:secuencia_arquitectura}
-\end{figure}
-
-\subsection{Estrategia Técnica}
 \begin{itemize}
-    \item \textbf{Fuente de Datos:} Se habilitarán tablas de consulta en \textit{Zoho Analytics} que unifican las relaciones entre Facturas, Pagos, Notas de Crédito y Detalle de Partidas (Productos).
-    \item \textbf{Backend (Catalyst):} Microservicio en Python encargado de orquestar la consulta SQL. 
+    \item \textbf{Tabla de Mapeo de Sucursales:}
     \begin{itemize}
-        \item Implementará \textit{Paginación} (Offset/Limit) para manejar grandes volúmenes de datos.
-        \item Ejecutará \textit{Consultas Condicionales}: Si el usuario solicita ''Ver Productos'', se ajustará la query para incluir el desglose de partidas.
-        \item Implementará algoritmo de "Running Balance" para determinar saldos acumulados cronológicos.
-        \item Generará archivos binarios para garantizar consistencia visual en todos los canales (Widget y futuros envíos de correo).
-        \item Procesará los datos y regresará una estructura en formato JSON para que sea renderizada en el widget.
+        \item Columnas: \texttt{ID\_Sucursal\_Contpaqi} | \texttt{ID\_Almacen\_Zoho} | \texttt{Nombre\_Farmacia}
+        \item Objetivo: Permitir añadir nuevas farmacias simplemente agregando una fila a esta tabla.
     \end{itemize}
-    \item \textbf{Frontend (Widget):} Interfaz encargada del renderizado de la tabla y gestión de filtros.
-    % \item \textbf{Motor de Exportación (Client-side):} Librerías internas del Widget que transforman la vista actual en archivos PDF o Excel estilizados.
-\end{itemize}
-
-\subsection{Stack Tecnológico Definido}
-
-\textbf{Frontend (Zoho Creator Widget):}
-\begin{itemize}
-    \item \textbf{Framework:} React JS (para manejo de estados complejos).
-    \item \textbf{UI Grid:} TanStack Table (React Table v8).
-    \item \textbf{Comunicación:} Axios (peticiones REST asíncronas al microservicio).
-\end{itemize}
-
-\textbf{Backend (Zoho Catalyst - Python):}
-\begin{itemize}
-    \item \textbf{Procesamiento de Datos:} Pandas / NumPy.
-    \item \textbf{Base de Datos:} Conector directo a Zoho Analytics (SQL).
-    \item \textbf{Motor de Reportes:}
+    
+    \item \textbf{Tabla de Mapeo de Formas de Pago:}
     \begin{itemize}
-        \item \textbf{Jinja2:} Para renderizado de plantillas HTML dinámicas (separación de diseño y datos).
-        \item \textbf{WeasyPrint / xhtml2pdf:} Para la conversión de HTML a PDF con soporte de CSS de impresión.
-        \item \textbf{XlsxWriter:} Para la generación avanzada de archivos Excel.
+        \item Columnas: \texttt{Codigo\_SAT (01, 04...)} | \texttt{ID\_Cliente\_Zoho} | \texttt{ID\_Cuenta\_Contable}
+        \item Objetivo: Permitir cambiar la cuenta de destino (ej. cambiar de Banco A a Banco B) modificando la tabla.
     \end{itemize}
 \end{itemize}
 
-\subsection{Consideraciones de Sincronización}
-Dado que la fuente es un sistema analítico (\textit{Zoho Analytics}), se establece como premisa técnica y operativa que la información mostrada tendrá una latencia máxima de 2 horas (tiempo de sincronización estándar). Esto tiene por objetivo priorizar la disponibilidad del servicio sobre la inmediatez transaccional.
+\subsection{Estrategia de Procesamiento}
+Debido a las restricciones de concurrencia (\textit{Rate Limits}) de la API de Zoho Books se tienen las siguientes consideraciones:
+
+\begin{itemize}
+    \item \textbf{Procesamiento Secuencial:} El sistema procesará las transacciones de manera serial (una tras otra) o en micro-lotes controlados. No se utilizará paralelismo masivo.
+    \item \textbf{Justificación:} Este enfoque elimina el riesgo de errores tipo \textit{429 Too Many Requests} y garantiza que el cálculo de disponibilidad de stock para la asignación de lotes sea exacto en cada iteración, evitando condiciones de carrera (\textit{Race Conditions}) donde dos facturas compitan por el mismo lote simultáneamente.
+\end{itemize}
+
+
+\subsection{Manejo de Fallos y Reporte de Errores}
+Para mitigar el riesgo de inconsistencia de datos ante interrupciones del proceso (ej. errores de concurrencia en la API de Zoho):
+\begin{itemize}
+    \item El sistema implementará un registro de estado local ("Stateful Logging").
+    \item Se generará un archivo de salida exclusivo para las \textbf{transacciones fallidas}, conteniendo las filas originales del Excel.
+    \item De esta forma, el usuario podrá tomar este archivo de "Errores", corregir los datos (ej. agregar el SKU faltante) y volver a procesarlo dentro del widget, de tal forma que no requiera filtrar manualmente lo ya procesado.
+\end{itemize}
+

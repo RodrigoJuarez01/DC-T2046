@@ -7,37 +7,45 @@ El sistema debe proveer una interfaz para la carga de archivos de datos provenie
 \begin{itemize}
     \item \textbf{RF-01.1:} El sistema debe permitir la carga de archivos en formato \texttt{.xls}, \texttt{.xlsx} o \texttt{.csv}.
     \item \textbf{RF-01.2:} El sistema debe validar la estructura del archivo (cabeceras correctas) antes de iniciar el procesamiento.
-    \item \textbf{RF-01.3:} El sistema debe agrupar los registros basándose en el identificador único de la venta (UUID o Folio Interno) para reconstruir la factura completa con sus múltiples líneas de productos.
+    \item \textbf{RF-01.3:} El sistema debe agrupar los registros basándose en el identificador UUID para reconstruir la factura completa con sus múltiples líneas de productos, respetando el método de pago.
 \end{itemize}
 
 \subsection{RF-02: Lógica de Inventarios y Lotes (FIFO)}
-Dado que el sistema origen no especifica los lotes de los productos vendidos, la integración debe gestionar la salida de inventario de manera inteligente.
+Dado que el sistema origen no especifica los lotes de los productos vendidos, la integración debe gestionar la salida de inventario.
 \begin{itemize}
-    \item \textbf{RF-02.1:} El sistema debe identificar el Almacén de Zoho correspondiente según la sucursal emisora del archivo.
+    \item \textbf{RF-02.1:} El sistema debe identificar el Almacén de Zoho correspondiente según el valor de la columna ''Almacén'' del archivo.
     \item \textbf{RF-02.2:} Para cada producto con seguimiento de lote, el sistema debe consultar las existencias disponibles en dicho almacén.
-    \item \textbf{RF-02.3:} El sistema debe aplicar automáticamente el algoritmo \textbf{FIFO (First-In, First-Out)}, asignando a la factura los lotes con fecha de caducidad más próxima o fecha de creación más antigua hasta cubrir la cantidad vendida.
+    \item \textbf{RF-02.3:} El sistema debe aplicar automáticamente el algoritmo \textit{FIFO (First-In, First-Out)}, asignando a la factura los lotes con fecha de caducidad más próxima o fecha de creación más antigua hasta cubrir la cantidad vendida.
     \item \textbf{RF-02.4:} Si no hay stock suficiente en los lotes disponibles para cubrir la venta, el sistema debe reportar un error específico y no procesar esa factura para evitar inventarios negativos inconsistentes.
+    \item \textbf{RF-02.5:} Si el producto (SKU) indicado en el archivo no existe en el catálogo de Zoho Books/Inventory, el sistema omitirá el registro y reportará el error en el log final. No se crearán productos automáticamente.
 \end{itemize}
 
-\subsection{RF-03: Gestión de Clientes y Tesorería}
+\subsection{RF-03: Gestión de Clientes y Conciliación}
 Para facilitar la conciliación bancaria, el sistema clasificará las transacciones según su flujo financiero.
 \begin{itemize}
-    \item \textbf{RF-03.1:} El sistema debe leer el campo "Forma de Pago" del archivo origen.
-    \item \textbf{RF-03.2 - Ventas en Efectivo:} Si la forma de pago corresponde a Efectivo (Clave SAT 01), la factura se asignará a un "Cliente Genérico de Efectivo" y se generará automáticamente un pago asociado a la cuenta contable de Caja.
-    \item \textbf{RF-03.3 - Ventas con Tarjeta:} Si la forma de pago corresponde a Tarjeta (Claves 04, 28, etc.), la factura se asignará a un "Cliente Genérico de Tarjetas" y se generará un pago asociado a la cuenta contable de Banco (o Tránsito).
-    \item \textbf{RF-03.4 - Clientes Nominativos:} Si el registro contiene un RFC válido diferente al genérico, el sistema debe asignar la venta a un cliente específico, manteniendo la lógica de pago mencionada anteriormente.
+    \item \textbf{RF-03.1:} El sistema debe leer el campo ''Forma Pago'' del archivo origen.
+    \item \textbf{RF-03.2 - Ventas Público General en Efectivo:} Si la forma de pago corresponde a Efectivo (Clave SAT 01), la factura se asignará a un ''Cliente Genérico Efectivo \textit{[Nombre Farmacia]}'' y se generará automáticamente un pago asociado.
+    \item \textbf{RF-03.3 - Ventas Público General con Tarjeta:} Si la forma de pago corresponde a Tarjeta (Claves SAT 04, 28, etc.), la factura se asignará a un ''Cliente Genérico Tarjetas \textit{[Nombre Farmacia]}'' y se generará un pago asociado.
+    \item \textbf{RF-03.4 - Clientes Nominativos:} Si el registro contiene un RFC específico (diferente al genérico), la factura se asignará a un cliente concentrador llamado ''Clientes Facturados \textit{[Nombre Farmacia]}'', inyectando el RFC y Nombre real en los campos de dirección/notas de la factura.
+\end{itemize}
+
+Notas sobre el registro de pagos: 
+
+\begin{itemize}
+    \item El pago se registrará por el \textit{monto total neto} de la venta, consiste en la sumatoria del monto neto de venta de las facturas. 
+    \item El sistema no descontará comisiones bancarias automáticamente en este paso; se registrará el ingreso íntegro para cuadrar con el total de la factura.
 \end{itemize}
 
 \subsection{RF-04: Generación de Documentos en Zoho Books}
 \begin{itemize}
-    \item \textbf{RF-04.1:} El sistema debe crear Facturas de Venta (\textit{Invoices}) en estado "Enviado/Abierto" para afectar contabilidad e inventarios inmediatamente.
-    \item \textbf{RF-04.2:} Las facturas generadas NO deben configurarse para timbrado automático (CFDI), ya que son un reflejo de documentos ya fiscalizados en el sistema externo.
-    \item \textbf{RF-04.3:} El sistema debe inyectar el Folio Fiscal (UUID) original en un campo personalizado o nota de la factura para mantener la trazabilidad.
+    \item \textbf{RF-04.1:} El sistema debe crear Facturas de Venta (\textit{Invoices}) en estado ''Enviado/Abierto'' para afectar contabilidad e inventarios.
+    \item \textbf{RF-04.2:} El sistema debe inyectar el Folio Fiscal (UUID) original en un campo personalizado.
 \end{itemize}
 
 \subsection{RF-05: Retroalimentación y Reportes}
 \begin{itemize}
     \item \textbf{RF-05.1:} El sistema debe mostrar una barra de progreso o indicador visual durante el procesamiento del archivo.
-    \item \textbf{RF-05.2:} Al finalizar, se debe presentar un resumen de la operación indicando: Total de registros procesados con éxito y Total de registros fallidos.
-    \item \textbf{RF-05.3:} En caso de errores (ej. SKU no encontrado, falta de stock), el sistema debe permitir descargar un log detallando la fila del Excel y la causa del error.
+    \item \textbf{RF-05.2:} Al finalizar, se debe presentar un resumen de la operación indicando: Total de registros procesados, total con éxito y total de registros fallidos.
+    \item \textbf{RF-05.3:} En caso de errores, el sistema debe permitir descargar un log detallando la fila del Excel y la causa del error.
+    \item \textbf{RF-05.4:} El sistema debe permitir descargar un log detallando todos los registros procesados.
 \end{itemize}

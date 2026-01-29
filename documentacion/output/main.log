@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.12.15)  27 JAN 2026 13:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.12.15)  29 JAN 2026 15:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -704,11 +704,6 @@ File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfarrowwidth=\dimen281
 \pgfarrowlinewidth=\dimen282
 )
-LaTeX Font Info:    Trying to load font information for OT1+phv on input line 9
-.
- (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1phv.fd
-File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
-)
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count322
@@ -804,22 +799,29 @@ Package hyperref Info: Link coloring OFF on input line 9.
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-<imagenes/logo_cliente.png, id=87, 484.81125pt x 104.39pt>
+<imagenes/logo_cliente.png, id=127, 484.81125pt x 104.39pt>
 File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
 Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 25.
 (pdftex.def)             Requested size: 264.28717pt x 56.9055pt.
-<imagenes/logo_empresa_02.png, id=89, 246.1697pt x 262.73157pt>
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <30> not available
+(Font)              size <24.88> substituted on input line 29.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <20> not available
+(Font)              size <20.74> substituted on input line 31.
+
+<imagenes/logo_empresa_02.png, id=129, 246.1697pt x 262.73157pt>
 File: imagenes/logo_empresa_02.png Graphic file (type png)
 <use imagenes/logo_empresa_02.png>
 Package pdftex.def Info: imagenes/logo_empresa_02.png  used on input line 43.
 (pdftex.def)             Requested size: 614.295pt x 655.74084pt.
- [1
+[1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-di
-st/fonts/enc/dvips/base/8r.enc} <./imagenes/logo_empresa_02.png> <./imagenes/lo
-go_cliente.png>]
-(./secciones/00_informacion.tex
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./imagenes/logo_empresa_02
+.png> <./imagenes/logo_cliente.png>] (./secciones/00_informacion.tex
 LaTeX Font Info:    Trying to load font information for U+msa on input line 10.
 
 
@@ -836,7 +838,7 @@ File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
 Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 65.
 (pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
-<imagenes/logo_empresa_04.png, id=100, 180.675pt x 180.675pt>
+<imagenes/logo_empresa_04.png, id=140, 180.675pt x 180.675pt>
 File: imagenes/logo_empresa_04.png Graphic file (type png)
 <use imagenes/logo_empresa_04.png>
 Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 65.
@@ -859,53 +861,68 @@ Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 68.
  [2] (./secciones/01_descripcion.tex
 File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
-Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 28.
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 34.
 (pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
 File: imagenes/logo_empresa_04.png Graphic file (type png)
 <use imagenes/logo_empresa_04.png>
-Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 28.
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 34.
 (pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.28     \item \textbf
-                      {Espejo de Información Fiscal:} Reflejar en Zoho Book...
-[1]
-LaTeX Font Info:    Font shape `OT1/phv/m/it' in size <12> not available
-(Font)              Font shape `OT1/phv/m/sl' tried instead on input line 36.
-LaTeX Font Info:    Trying to load font information for TS1+phv on input line 3
-9.
- (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1phv.fd
-File: ts1phv.fd 2020/03/25 scalable font definitions for TS1/phv.
-))
-(./secciones/02_funcionales.tex
+l.34     \item \textbf
+                      {Fuente de Datos:} Procesamiento de archivos planos (e...
+[1]) (./secciones/02_funcionales.tex
 File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
-Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 5.
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 19.
 (pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
 File: imagenes/logo_empresa_04.png Graphic file (type png)
 <use imagenes/logo_empresa_04.png>
-Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 5.
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 19.
 (pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
  [2]
+Overfull \hbox (29.92996pt too wide) in paragraph at lines 42--43
+[]\OT1/cmr/bx/n/12 RF-04.1: \OT1/cmr/m/n/12 El sis-te-ma de-be crear Fac-tu-ras
+ de Ven-ta (\OT1/cmr/m/it/12 In-voi-ces\OT1/cmr/m/n/12 ) en es-ta-do .[]viado/A
+bierto"para
+ []
+
 File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
-Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 28.
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 44.
 (pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
 File: imagenes/logo_empresa_04.png Graphic file (type png)
 <use imagenes/logo_empresa_04.png>
-Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 28.
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 44.
 (pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
- [3]
-Overfull \hbox (38.65448pt too wide) in paragraph at lines 33--34
-[]\OT1/phv/b/n/12 RF-04.1: \OT1/phv/m/n/12 El sis-te-ma de-be crear Fac-tu-ras 
-de Ven-ta (\OT1/phv/m/sl/12 In-voi-ces\OT1/phv/m/n/12 ) en es-ta-do .[]viado/Ab
-ierto"para
+[3]) (./secciones/04_arquitectura.tex
+Overfull \hbox (5.63821pt too wide) in paragraph at lines 17--18
+[]\OT1/cmr/m/n/12 Columnas: \OT1/cmtt/m/n/12 Codigo[]SAT (01, 04...) \OT1/cmr/m
+/n/12 | \OT1/cmtt/m/n/12 ID[]Cliente[]Zoho \OT1/cmr/m/n/12 | \OT1/cmtt/m/n/12 I
+D[]Cuenta[]Contable 
  []
 
-)
+File: imagenes/logo_cliente.png Graphic file (type png)
+<use imagenes/logo_cliente.png>
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 27.
+(pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
+File: imagenes/logo_empresa_04.png Graphic file (type png)
+<use imagenes/logo_empresa_04.png>
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 27.
+(pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
+[4]) (./secciones/06_cierre.tex
+File: imagenes/logo_cliente.png Graphic file (type png)
+<use imagenes/logo_cliente.png>
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 33.
+(pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
+File: imagenes/logo_empresa_04.png Graphic file (type png)
+<use imagenes/logo_empresa_04.png>
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 33.
+(pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
+ [5])
 File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
 Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 85.
@@ -914,7 +931,7 @@ File: imagenes/logo_empresa_04.png Graphic file (type png)
 <use imagenes/logo_empresa_04.png>
 Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 85.
 (pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
- [4] (output/main.aux
+ [6] (output/main.aux
 LaTeX Info: Redefining \. on input line 13.
 LaTeX Info: Redefining \% on input line 13.
 )
@@ -922,25 +939,37 @@ LaTeX Info: Redefining \% on input line 13.
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
+
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 5.12pt have occurred.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: E356D1458ED50E9B6A4CA65875FC09E3;2879.
+(rerunfilecheck)             Checksum: 5E1416D9D09C387A46AFB193DC4B9A45;4929.
  ) 
 Here is how much of TeX's memory you used:
- 24603 strings out of 476047
- 449325 string characters out of 5792074
- 1936975 words of memory out of 5000000
- 46147 multiletter control sequences out of 15000+600000
- 589558 words of font info for 93 fonts, out of 8000000 for 9000
+ 24550 strings out of 476047
+ 448905 string characters out of 5792074
+ 1935975 words of memory out of 5000000
+ 46091 multiletter control sequences out of 15000+600000
+ 568667 words of font info for 76 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
- 89i,14n,90p,539b,547s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-di
-st/fonts/type1/urw/helvetic/uhvro8a.pfb>
-Output written on output/main.pdf (7 pages, 103999 bytes).
+ 89i,14n,90p,539b,530s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </home/dmin/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600p
+k></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmsl12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmtt12.pfb>
+Output written on output/main.pdf (9 pages, 208355 bytes).
 PDF statistics:
- 176 PDF objects out of 1000 (max. 8388607)
- 135 compressed objects within 2 object streams
- 27 named destinations out of 1000 (max. 500000)
- 236 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 278 PDF objects out of 1000 (max. 8388607)
+ 221 compressed objects within 3 object streams
+ 43 named destinations out of 1000 (max. 500000)
+ 316 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -2,12 +2,12 @@
 
 \subsection{Introducción}
 
-El objetivo del requerimiento es automatizar la ingesta de información del registro de ventas minoristas, para garantizar que las operaciones registradas en puntos de venta físicos (Farmacias) se reflejen dentro Zoho Books, el objetivo de faciltar los procesos de conciliación financiera y control de inventarios.
+El objetivo del requerimiento es automatizar la ingesta de información del registro de ventas minoristas, permitiendo que las operaciones registradas en puntos de venta físicos (Farmacias) se reflejen dentro Zoho Books, facilitando los procesos de conciliación financiera y control de inventarios.
 
 \subsection{Contexto y Problemática Actual}
-Actualmente, la organización opera bajo un modelo distribuido donde:
+Actualmente, la organización opera bajo un modelo en el cual:
 \begin{itemize}
-    \item La comercialización al público general se realiza mediante el sistema \textit{Contpaqi}, el cual gestiona la emisión de facturas, tickets y cortes de caja en las farmacias.
+    \item La comercialización al público general se realiza mediante el sistema \textit{Contpaqi}, el cual gestiona las ventas, emisión de facturas y cortes de caja en las farmacias.
     \item La administración financiera y contable reside en \textit{Zoho Books}.
 \end{itemize}
 
@@ -22,14 +22,14 @@ Implementar un mecanismo de importación basada en archivos (excel) que procese 
 
 \subsubsection{Objetivos Específicos}
 \begin{enumerate}
-    \item \textbf{Facilitar conciliación bancaria:} Segregar los clientes por método de pago (Transferencia, efectivo y crédito) para facilitar la conciliación con los estados de cuenta bancarios.
-    \item \textbf{Registro de inventarios:} Asegurar que cada venta importada descuente existencias del almacén correspondiente a la sucursal (Farmacia) emisora.
-    \item \textbf{Registro fiscal:} Reflejar en Zoho Books la información fiscal registrada en Contpaqi (Folios, UUIDs, RFCs de clientes facturados, etc).
+    \item \textbf{Registro fiscal:} Reflejar en Zoho Books la información fiscal registrada en Contpaqi (Folios, UUIDs, Productos, etc).
     \item \textbf{Automatizar el proceso:} Reducir la carga manual de captura de datos y mitigar errores humanos mediante la validación automática de la estructura del archivo de origen.
+    \item \textbf{Registro de inventarios:} Asegurar que cada venta importada descuente existencias del almacén correspondiente a la sucursal (Farmacia) emisora.
+    \item \textbf{Facilitar conciliación bancaria:} Segregar los clientes por método de pago (Transferencia, efectivo y crédito) para facilitar la conciliación con los estados de cuenta bancarios.
 \end{enumerate}
 
 \subsection{Alcance del Proyecto}
-La solución abarcará los siguientes puntos clave:
+La solución abarcará los siguientes puntos:
 \begin{itemize}
     \item \textbf{Fuente de Datos:} Procesamiento de archivos planos (excel/.csv) exportados desde Contpaqi.
     \item \textbf{Gestión de Transacciones:} Creación automática de Facturas y Pagos Recibidos en Zoho Books.
