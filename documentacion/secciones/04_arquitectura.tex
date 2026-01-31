@@ -2,22 +2,15 @@
 
 A continuación se detalla la arquitectura de arquitectura de datos y configuración, se prioriza la no intervención de desarrollo para cambios operativos menores.
 
-\subsection{Matriz de Configuración Externa}
-El sistema no contendrá matrices de valores dentro del código fuente para las relaciones de negocio. En su lugar, consultará dinámicamente tablas de configuración alojadas en Zoho Analytics:
+\subsection{Arquitectura de Software}
+La solución se implementará bajo una arquitectura \textit{Client-Side} para reducir la latencia de red.
 
 \begin{itemize}
-    \item \textbf{Tabla de Mapeo de Sucursales:}
-    \begin{itemize}
-        \item Columnas: \texttt{ID\_Sucursal\_Contpaqi} | \texttt{ID\_Almacen\_Zoho} | \texttt{Nombre\_Farmacia}
-        \item Objetivo: Permitir añadir nuevas farmacias simplemente agregando una fila a esta tabla.
-    \end{itemize}
-    
-    \item \textbf{Tabla de Mapeo de Formas de Pago:}
-    \begin{itemize}
-        \item Columnas: \texttt{Codigo\_SAT (01, 04...)} | \texttt{ID\_Cliente\_Zoho} | \texttt{ID\_Cuenta\_Contable}
-        \item Objetivo: Permitir cambiar la cuenta de destino (ej. cambiar de Banco A a Banco B) modificando la tabla.
-    \end{itemize}
+    \item \textbf{Motor de Procesamiento:} La lógica de lectura, validación y transformación de datos se ejecutará íntegramente en el navegador del usuario mediante JavaScript dentro del contexto del Widget de Zoho. No se utilizarán servidores intermedios para el procesamiento de archivos.
+    \item \textbf{Librerías de Lectura:} Se utilizarán bibliotecas estándar de la industria (SheetJS/XLSX) para el análisis de archivos Excel/CSV en memoria local.
+    \item \textbf{Optimización de Consultas (Caching):} Para evitar saturar la API consultando la existencia de cada producto individualmente, el sistema descargará el catálogo de productos y almacenes en la carga del widget, realizando las validaciones de existencia de SKUs de forma local.
 \end{itemize}
+
 
 \subsection{Estrategia de Procesamiento}
 Debido a las restricciones de concurrencia (\textit{Rate Limits}) de la API de Zoho Books se tienen las siguientes consideraciones:
@@ -27,12 +20,28 @@ Debido a las restricciones de concurrencia (\textit{Rate Limits}) de la API de Z
     \item \textbf{Justificación:} Este enfoque elimina el riesgo de errores tipo \textit{429 Too Many Requests} y garantiza que el cálculo de disponibilidad de stock para la asignación de lotes sea exacto en cada iteración, evitando condiciones de carrera (\textit{Race Conditions}) donde dos facturas compitan por el mismo lote simultáneamente.
 \end{itemize}
 
+\subsection{Diagrama de Flujo del Proceso}
+
+El diagrama presentado en la figura \ref{fig:flujo_proceso} ilustra la secuencia lógica de operaciones que realizará el widget, desde la carga del archivo hasta la generación de resultados. Este flujo comienza con la carga de archivo, se detallan las validaciones y los casos de error, finalizando con un resumen de filas procesadas y un descargable con los errores durante el procesamiento (únicamente en caso de ser necesario). De igual forma, se mencionan las consultas de información a los diferentes \textit{endpoints} de Zoho Books.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/diagrama_secuencia_proceso.png}
+    \caption{Diagrama de flujo del procesamiento secuencial y validaciones.}
+    \label{fig:flujo_proceso}
+\end{figure}
+
 
 \subsection{Manejo de Fallos y Reporte de Errores}
 Para mitigar el riesgo de inconsistencia de datos ante interrupciones del proceso (ej. errores de concurrencia en la API de Zoho):
 \begin{itemize}
-    \item El sistema implementará un registro de estado local ("Stateful Logging").
-    \item Se generará un archivo de salida exclusivo para las \textbf{transacciones fallidas}, conteniendo las filas originales del Excel.
-    \item De esta forma, el usuario podrá tomar este archivo de "Errores", corregir los datos (ej. agregar el SKU faltante) y volver a procesarlo dentro del widget, de tal forma que no requiera filtrar manualmente lo ya procesado.
+    \item Se generará un archivo de salida exclusivo para las \textit{transacciones fallidas}, conteniendo las filas originales del Excel.
+    \item El usuario podrá tomar este archivo de ''Errores'', corregir los datos (ej. agregar el SKU faltante) y volver a procesarlo dentro del widget, de tal forma que no requiera filtrar manualmente lo ya procesado.
+\end{itemize}
+
+\subsection{Disponibilidad y Recuperación}
+\begin{itemize}
+    \item El sistema está diseñado para ser ''tolerante a fallos parciales''. Si una factura falla (ej. por falta de stock), el proceso no se detendrá; continuará con las siguientes y reportará el error al final.
+    \item La herramienta dependerá de la disponibilidad de los servicios de Zoho Analytics y Zoho Books. En caso de caída de estos servicios, el widget notificará la imposibilidad de conexión.
 \end{itemize}
 

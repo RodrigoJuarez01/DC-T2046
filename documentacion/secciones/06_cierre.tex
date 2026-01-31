@@ -1,11 +1,40 @@
 \section{Criterios de Aceptación}
-Para considerar el requerimiento como completado, el entregable debe cumplir con:
+Para considerar el requerimiento como completado y aprobado, el entregable debe cumplir con los siguientes escenarios:
 
+\begin{enumerate}
+    \item \textbf{Carga y Validación de Estructura:}
+    \begin{itemize}
+        \item El sistema debe rechazar archivos que no contengan las columnas obligatorias definidas en el Modelo de Datos.
+        \item El sistema debe permitir la carga de un archivo con estructura válida y mostrar la barra de progreso inicializada.
+    \end{itemize}
 
+    \item \textbf{Creación Correcta de Facturas (Happy Path):}
+    \begin{itemize}
+        \item Al procesar un archivo válido, las facturas deben aparecer en Zoho Books con el Cliente, Items, Cantidades y Precios correspondientes al Excel.
+        \item El campo personalizado ''UUID'' en la factura de Zoho debe coincidir con el del archivo origen.
+    \end{itemize}
+
+    \item \textbf{Gestión de Inventarios (FIFO):}
+    \begin{itemize}
+        \item Se debe verificar que el sistema descuente existencias del almacén correcto.
+        \item En productos con lotes, se debe evidenciar que el sistema seleccionó los lotes con fecha de caducidad más próxima (FIFO).
+    \end{itemize}
+
+    \item \textbf{Manejo de Errores Controlados:}
+    \begin{itemize}
+        \item Al intentar cargar un producto con SKU inexistente o Stock insuficiente, el sistema \textbf{NO} debe detenerse por completo. Debe omitir esa línea, continuar con las demás y generar el archivo de reporte de errores al finalizar. Evitando crear la factura que contenga el producto.
+    \end{itemize}
+
+    \item \textbf{Tesorería PUE/PPD:}
+    \begin{itemize}
+        \item Las facturas marcadas como PUE deben generarse con estado ''Pagado'', con su pago asociado.
+        \item Las facturas marcadas como PPD deben generarse con estado ''Abierto'', sin pago asociado.
+    \end{itemize}
+\end{enumerate}
 
 \section{Riesgos y Supuestos}
 
-Se detallan los límites de responsabilidad de la automatización:
+Se detallan los límites de responsabilidad de la automatización y las condiciones operativas necesarias:
 
 \begin{enumerate}
     \item \textbf{Sistema de Solo Inserción (Append-Only):} El sistema funcionará exclusivamente como un importador de nuevas transacciones. 
@@ -17,53 +46,86 @@ Se detallan los límites de responsabilidad de la automatización:
     \item \textbf{Unicidad de Transacción:} El sistema validará que el UUID (Folio Fiscal) no exista previamente en Zoho para evitar duplicados. 
     
     \item \textbf{Individualidad de Facturas Nominativas:} Para clientes que requieren factura (RFC No Genérico), el sistema generará \textbf{una factura individual en Zoho por cada UUID} encontrado en el archivo. No se realizarán agrupaciones de múltiples UUIDs en un solo registro dentro de Zoho.
+
     \item \textbf{Tratamiento de Comisiones Bancarias (Pasarelas de Pago):}
     El sistema registrará los pagos en Zoho Books por el monto exacto y total que indica la factura de venta (Monto Bruto).
     \begin{itemize}
         \item El sistema \textbf{no calculará ni desglobará} automáticamente las comisiones cobradas por terminales bancarias en el momento de la importación.
-        \item La conciliación de la diferencia entre el monto de venta (Zoho) y el monto depositado (Banco) debido a comisiones deberá ser gestionada por el área contable, ya que el archivo de Contpaqi no contiene información sobre las tarifas de comisión.
+        \item La conciliación de la diferencia entre el monto de venta (Zoho) y el monto depositado (Banco) debido a comisiones deberá ser gestionada por el área contable.
     \end{itemize}
-
 \end{enumerate}
 
 
 \subsection{Supuestos Operativos}
 \begin{itemize}
-    \item \textbf{Entorno de Ejecución:} El navegador de los usuarios finales permite la ejecución de JavaScript (ES6+) y no bloquea ventanas emergentes (necesarias para la descarga de archivos).
-    \item \textbf{Persistencia:} No se requiere almacenamiento histórico de los reportes generados.
-    % \item \textbf{Acceso a Datos:} Se asume que el usuario que ejecuta el Widget tiene permisos de lectura sobre el módulo de "Contactos" y "Facturas" en el CRM; de lo contrario, la API retornará error de acceso denegado.
-    
+    \item \textbf{Persistencia de Sesión:} Dado que el procesamiento ocurre en el navegador (\textit{Client-Side}), el usuario \textbf{no debe cerrar la pestaña ni el navegador} durante la ejecución de la carga.
+    \item \textbf{Integridad de Catálogos:} Se asume que las tablas de configuración en Zoho Analytics (Mapeo de Almacenes y Cuentas) están pobladas y actualizadas antes de ejecutar la carga. Si una sucursal nueva no está registrada en dicha tabla, el sistema reportará error desconocido.
+    \item \textbf{Permisos de Usuario:} El usuario que ejecuta el Widget debe tener permisos de ''Escritura'' y ''Creación'' en los módulos de \textit{Invoices}, \textit{Payments} e \textit{Items} dentro de Zoho Books.
 \end{itemize}
 
 \subsection{Restricciones Técnicas y Volumetría}
+Debido a que la solución se ejecuta en el navegador del cliente y depende de la API pública de Zoho:
 
+\begin{itemize}
+    \item \textbf{Volumen por Lote:} Se recomienda cargar archivos que contengan un máximo de \textbf{300 a 500 filas} por ejecución. Archivos masivos (ej. facturación mensual de 5,000 líneas) podrían ocasionar que el navegador se congele.
+    \item \textbf{Tiempo de Ejecución:} El procesamiento es secuencial. Se estima un tiempo de procesamiento de 2 a 4 segundos por factura generada. El usuario debe considerar este tiempo de espera.
+    \item \textbf{Límites de API:} Si la cuenta de Zoho excede su límite diario de peticiones (API Limit) debido al uso de otras integraciones externas, el widget detendrá su funcionamiento hasta el reinicio del ciclo (día posterior).
+\end{itemize}
 
-\subsection{Riesgos Técnicos Específicos (Backend)}
-
+\subsection{Riesgos Técnicos Específicos (Plataforma)}
+\begin{itemize}
+    \item \textbf{Dependencia de Terceros:} Cualquier cambio no anunciado en la estructura de la API v3 de Zoho Books o en los métodos de autenticación podría requerir mantenimiento no contemplado en el alcance inicial.
+    \item \textbf{Latencia de Red:} Al ser una aplicación web, la estabilidad depende de la conexión a internet del usuario. Una micro-interrupción podría causar que el lote se detenga, requiriendo que el usuario descargue el reporte de errores y procese los restantes.
+    \item \textbf{Throttling del Navegador:} Los navegadores modernos reducen recursos de procesamiento a las pestañas inactivas para ahorrar energía. Si el usuario minimiza la ventana o cambia de pestaña durante mucho tiempo, el proceso podría volverse extremadamente lento o pausarse.
+\end{itemize}
 
 \section{Anexos}
 
 \subsection{Documentación de Referencia}
-Recursos técnicos oficiales consultados para la construcción de la lógica de negocio, reglas de filtrado y extracción de datos:
+Recursos técnicos oficiales consultados para la construcción de la lógica de negocio, reglas de validación y comunicación con la nube:
 
-
+\begin{itemize}
+    \item \textbf{Zoho Books API v3 Reference:} Documentación oficial de los endpoints para la creación de Facturas (\textit{Invoices}) y Pagos de Cliente (\textit{Customer Payments}). \\
+    \url{https://www.zoho.com/books/api/v3/}
+    
+    \item \textbf{Zoho Inventory API Reference:} Especificaciones para la consulta de existencias por almacén y gestión de lotes (\textit{Batches}). \\
+    \url{https://www.zoho.com/inventory/api/v1/}
+    
+    \item \textbf{SheetJS (XLSX) Documentation:} Librería estándar utilizada para la lectura y parsing de archivos de hoja de cálculo en el entorno del navegador. \\
+    \url{https://docs.sheetjs.com/}
+    
+    \item \textbf{Anexo 20 del SAT (Conceptos):} Definiciones fiscales vigentes para el manejo de métodos de pago (PUE/PPD) y formas de pago.
+\end{itemize}
 
 \section{Glosario de Términos Técnicos}
 A continuación se definen los conceptos clave, componentes y tecnologías referenciados a lo largo de este documento técnico.
 
 \begin{description}
-     \item[Zoho Analytics] 
-    Plataforma de Business Intelligence que actúa como el ''Almacén de Datos'' y motor SQL del sistema. Contiene la réplica sincronizada de los datos financieros de Zoho Books.
+    \item[API (Interfaz de Programación de Aplicaciones)] 
+    Conjunto de definiciones y protocolos que permite que el Widget se comunique con el servidor de Zoho Books para crear facturas y consultar inventario de manera segura.
 
-    \item[Zoho Books] 
-    Sistema ERP (Enterprise Resource Planning). Es el origen de donde nacen todas las transacciones (Facturas, Pagos) que alimentan el reporte.
+    \item[Client-Side Processing] 
+    Arquitectura de software donde la lógica de procesamiento (lectura del Excel, validaciones, cálculos) se ejecuta en el navegador web del usuario, sin depender de un servidor intermedio externo.
+    
+    \item[FIFO / PEPS (Primeras Entradas, Primeras Salidas)] 
+    Método de valoración de inventarios que asume que los primeros productos (lotes) en entrar al almacén son los primeros en venderse. El sistema utilizará esto para seleccionar automáticamente qué lote descontar según su fecha de caducidad.
 
-    \item[Zoho Catalyst] 
-    Plataforma de desarrollo Serverless que aloja la lógica de negocio (Backend). Actúa como intermediario seguro, ejecutando el código Python, conectándose a Analytics y generando los archivos PDF/Excel.
+    \item[PUE (Pago en Una sola Exhibición)] 
+    Método de pago del SAT que indica que la transacción fue liquidada en el momento. El sistema generará automáticamente un ''Pago de Cliente'' en Zoho para estas facturas.
 
-    \item[Zoho Creator] 
-    Plataforma Low-Code que aloja el Widget (Frontend). Provee el contexto de autenticación, la seguridad de acceso y el marco visual donde interactúa el usuario final.
+    \item[PPD (Pago en Parcialidades o Diferido)] 
+    Método de pago del SAT que indica una venta a crédito. El sistema generará la factura en estado ''Abierto'' (Deuda) sin registrar cobro alguno.
 
-    \item[Widget:] El componente de frontend desarrollado (HTML/JS) que vive incrustado dentro de la interfaz de Zoho, encargado de capturar los filtros del usuario e invocar al microservicio en Catalyst.
+    \item[Rate Limiting (Límite de Tasas)] 
+    Restricción técnica impuesta por Zoho que limita el número de peticiones que se pueden hacer a la API en un minuto. Es la razón por la cual el procesamiento debe ser secuencial y pausado.
+
+    \item[UUID (Folio Fiscal)] 
+    Identificador Universalmente Único. Código alfanumérico de 32 caracteres que funge como la ''huella digital'' oficial de una factura ante el SAT. Se utiliza como llave principal para evitar duplicados en la carga.
+
+    \item[Widget] 
+    El componente de software visual desarrollado (HTML/JavaScript) que vive incrustado dentro de la interfaz de Zoho Books. Es el encargado de recibir el archivo Excel, ejecutar la lógica de negocio y comunicarse con la API.
+
+    \item[Zoho Analytics] 
+    En el contexto de esta integración, funge como el repositorio de \textbf{Tablas de Configuración} (Mapeo de Sucursales y Cuentas), permitiendo al usuario administrar las reglas de negocio sin tocar código.
 
 \end{description}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.12.15)  29 JAN 2026 15:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.12.15)  30 JAN 2026 17:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -681,6 +681,78 @@ zlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )))
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.code.tex
+File: tikzlibraryshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshape
+s.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.misc.code.tex
+File: tikzlibraryshapes.misc.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshape
+s.misc.code.tex
+File: pgflibraryshapes.misc.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.symbols.code.tex
+File: tikzlibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshape
+s.symbols.code.tex
+File: pgflibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.arrows.code.tex
+File: tikzlibraryshapes.arrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshape
+s.arrows.code.tex
+File: pgflibraryshapes.arrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.callouts.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshape
+s.callouts.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.multipart.code.tex
+File: tikzlibraryshapes.multipart.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshape
+s.multipart.code.tex
+File: pgflibraryshapes.multipart.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodepartlowerbox=\box70
+\pgfnodeparttwobox=\box71
+\pgfnodepartthreebox=\box72
+\pgfnodepartfourbox=\box73
+\pgfnodeparttwentybox=\box74
+\pgfnodepartnineteenbox=\box75
+\pgfnodeparteighteenbox=\box76
+\pgfnodepartseventeenbox=\box77
+\pgfnodepartsixteenbox=\box78
+\pgfnodepartfifteenbox=\box79
+\pgfnodepartfourteenbox=\box80
+\pgfnodepartthirteenbox=\box81
+\pgfnodeparttwelvebox=\box82
+\pgfnodepartelevenbox=\box83
+\pgfnodeparttenbox=\box84
+\pgfnodepartninebox=\box85
+\pgfnodeparteightbox=\box86
+\pgfnodepartsevenbox=\box87
+\pgfnodepartsixbox=\box88
+\pgfnodepartfivebox=\box89
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
 zlibraryshadows.code.tex
 File: tikzlibraryshadows.code.tex 2023-01-15 v3.1.10 (3.1.10)
 
@@ -691,11 +763,45 @@ File: tikzlibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfadings.code
 .tex
 File: pgflibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))))
+)))
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
-zlibrarypositioning.code.tex
-File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
+zlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@layerbox@background=\box90
+\pgf@layerboxsaved@background=\box91
 )
+(/usr/share/texlive/texmf-dist/tex/latex/svg/svg.sty
+Package: svg 2020/11/26 v2.02k (include SVG pictures)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrbase.sty
+Package: scrbase 2023/07/07 v3.41 KOMA-Script package (KOMA-Script-independent 
+basics and keyval usage)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+Package: scrlfile 2023/07/07 v3.41 KOMA-Script package (file load hooks)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+Package: scrlfile-hook 2023/07/07 v3.41 KOMA-Script package (using LaTeX hooks)
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty
+Package: scrlogo 2023/07/07 v3.41 KOMA-Script package (logo)
+)))
+Applying: [2021/05/01] Usage of raw or classic option list on input line 252.
+Already applied: [0000/00/00] Usage of raw or classic option list on input line
+ 368.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/shellesc.sty
+Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 77.
+)
+\c@svg@param@lastpage=\count322
+\svg@box=\box92
+\c@svg@param@currpage=\count323
+))
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
 code.tex
 File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
@@ -706,8 +812,8 @@ File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count322
-\l__pdf_internal_box=\box70
+\l__color_backend_stack_int=\count324
+\l__pdf_internal_box=\box93
 )
 (output/main.aux
 LaTeX Info: Redefining \. on input line 13.
@@ -772,16 +878,16 @@ LaTeX Info: Redefining \% on input line 9.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count323
+\scratchcounter=\count325
 \scratchdimen=\dimen283
-\scratchbox=\box71
-\nofMPsegments=\count324
-\nofMParguments=\count325
+\scratchbox=\box94
+\nofMPsegments=\count326
+\nofMParguments=\count327
 \everyMPshowfont=\toks44
-\MPscratchCnt=\count326
+\MPscratchCnt=\count328
 \MPscratchDim=\dimen284
-\MPnumerator=\count327
-\makeMPintoPDFobject=\count328
+\MPnumerator=\count329
+\makeMPintoPDFobject=\count330
 \everyMPtoPDFconversion=\toks45
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -792,14 +898,14 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-\c@lstlisting=\count329
+\c@lstlisting=\count331
 Package hyperref Info: Link coloring OFF on input line 9.
 
 (output/main.out) (output/main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-<imagenes/logo_cliente.png, id=127, 484.81125pt x 104.39pt>
+<imagenes/logo_cliente.png, id=179, 484.81125pt x 104.39pt>
 File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
 Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 25.
@@ -813,7 +919,7 @@ LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <30> not available
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <20> not available
 (Font)              size <20.74> substituted on input line 31.
 
-<imagenes/logo_empresa_02.png, id=129, 246.1697pt x 262.73157pt>
+<imagenes/logo_empresa_02.png, id=181, 246.1697pt x 262.73157pt>
 File: imagenes/logo_empresa_02.png Graphic file (type png)
 <use imagenes/logo_empresa_02.png>
 Package pdftex.def Info: imagenes/logo_empresa_02.png  used on input line 43.
@@ -838,7 +944,7 @@ File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
 Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 65.
 (pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
-<imagenes/logo_empresa_04.png, id=140, 180.675pt x 180.675pt>
+<imagenes/logo_empresa_04.png, id=192, 180.675pt x 180.675pt>
 File: imagenes/logo_empresa_04.png Graphic file (type png)
 <use imagenes/logo_empresa_04.png>
 Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 65.
@@ -858,7 +964,16 @@ File: imagenes/logo_empresa_04.png Graphic file (type png)
 <use imagenes/logo_empresa_04.png>
 Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 68.
 (pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
- [2] (./secciones/01_descripcion.tex
+ [2]
+File: imagenes/logo_cliente.png Graphic file (type png)
+<use imagenes/logo_cliente.png>
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 68.
+(pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
+File: imagenes/logo_empresa_04.png Graphic file (type png)
+<use imagenes/logo_empresa_04.png>
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 68.
+(pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
+ [3] (./secciones/01_descripcion.tex
 File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
 Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 34.
@@ -884,45 +999,137 @@ File: imagenes/logo_empresa_04.png Graphic file (type png)
 Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 19.
 (pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
  [2]
-Overfull \hbox (29.92996pt too wide) in paragraph at lines 42--43
-[]\OT1/cmr/bx/n/12 RF-04.1: \OT1/cmr/m/n/12 El sis-te-ma de-be crear Fac-tu-ras
- de Ven-ta (\OT1/cmr/m/it/12 In-voi-ces\OT1/cmr/m/n/12 ) en es-ta-do .[]viado/A
-bierto"para
+File: imagenes/logo_cliente.png Graphic file (type png)
+<use imagenes/logo_cliente.png>
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 48.
+(pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
+File: imagenes/logo_empresa_04.png Graphic file (type png)
+<use imagenes/logo_empresa_04.png>
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 48.
+(pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
+ [3]) (./secciones/03_ui_ux.tex
+LaTeX Font Info:    Trying to load font information for OT1+phv on input line 1
+8.
+
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1phv.fd
+File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
+)
+File: imagenes/logo_cliente.png Graphic file (type png)
+<use imagenes/logo_cliente.png>
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 50.
+(pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
+File: imagenes/logo_empresa_04.png Graphic file (type png)
+<use imagenes/logo_empresa_04.png>
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 50.
+(pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
+ [4{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}]) (./secciones/0
+4_arquitectura.tex
+File: imagenes/logo_cliente.png Graphic file (type png)
+<use imagenes/logo_cliente.png>
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 5.
+(pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
+File: imagenes/logo_empresa_04.png Graphic file (type png)
+<use imagenes/logo_empresa_04.png>
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 5.
+(pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
+
+[5]
+<imagenes/diagrama_secuencia_proceso.png, id=290, 4888.2625pt x 6424.0pt>
+File: imagenes/diagrama_secuencia_proceso.png Graphic file (type png)
+<use imagenes/diagrama_secuencia_proceso.png>
+Package pdftex.def Info: imagenes/diagrama_secuencia_proceso.png  used on input
+ line 29.
+(pdftex.def)             Requested size: 424.82523pt x 558.23656pt.
+File: imagenes/logo_cliente.png Graphic file (type png)
+<use imagenes/logo_cliente.png>
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 38.
+(pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
+File: imagenes/logo_empresa_04.png Graphic file (type png)
+<use imagenes/logo_empresa_04.png>
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 38.
+(pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
+ [6]
+File: imagenes/logo_cliente.png Graphic file (type png)
+<use imagenes/logo_cliente.png>
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 38.
+(pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
+File: imagenes/logo_empresa_04.png Graphic file (type png)
+<use imagenes/logo_empresa_04.png>
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 38.
+(pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
+ [7 <./imagenes/diagrama_secuencia_proceso.png>])
+(./secciones/05_datos_api.tex
+File: imagenes/logo_cliente.png Graphic file (type png)
+<use imagenes/logo_cliente.png>
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 21.
+(pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
+File: imagenes/logo_empresa_04.png Graphic file (type png)
+<use imagenes/logo_empresa_04.png>
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 21.
+(pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
+ [8]
+Underfull \hbox (badness 3058) in paragraph at lines 40--40
+[]|\OT1/cmr/bx/n/10.95 Nombre de Co-lum-na
+ []
+
+
+Underfull \hbox (badness 2608) in paragraph at lines 54--54
+[]|\OT1/cmr/m/n/10.95 Distingue en-tre Ven-ta de Con-ta-do
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 56--56
+[]|\OT1/cmtt/m/n/10.95 SKU / N^^Sum.
  []
 
 File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
-Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 44.
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 75.
 (pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
 File: imagenes/logo_empresa_04.png Graphic file (type png)
 <use imagenes/logo_empresa_04.png>
-Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 44.
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 75.
 (pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
-[3]) (./secciones/04_arquitectura.tex
-Overfull \hbox (5.63821pt too wide) in paragraph at lines 17--18
-[]\OT1/cmr/m/n/12 Columnas: \OT1/cmtt/m/n/12 Codigo[]SAT (01, 04...) \OT1/cmr/m
-/n/12 | \OT1/cmtt/m/n/12 ID[]Cliente[]Zoho \OT1/cmr/m/n/12 | \OT1/cmtt/m/n/12 I
-D[]Cuenta[]Contable 
- []
-
+[9]
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 88.
+) (./secciones/06_cierre.tex
 File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
-Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 27.
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 9.
 (pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
 File: imagenes/logo_empresa_04.png Graphic file (type png)
 <use imagenes/logo_empresa_04.png>
-Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 27.
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 9.
 (pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
-[4]) (./secciones/06_cierre.tex
+ [10]
 File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
-Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 33.
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 49.
 (pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
 File: imagenes/logo_empresa_04.png Graphic file (type png)
 <use imagenes/logo_empresa_04.png>
-Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 33.
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 49.
 (pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
- [5])
+ [11]
+File: imagenes/logo_cliente.png Graphic file (type png)
+<use imagenes/logo_cliente.png>
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 78.
+(pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
+File: imagenes/logo_empresa_04.png Graphic file (type png)
+<use imagenes/logo_empresa_04.png>
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 78.
+(pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
+ [12]
+File: imagenes/logo_cliente.png Graphic file (type png)
+<use imagenes/logo_cliente.png>
+Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 110.
+(pdftex.def)             Requested size: 118.92404pt x 25.6073pt.
+File: imagenes/logo_empresa_04.png Graphic file (type png)
+<use imagenes/logo_empresa_04.png>
+Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 110.
+(pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
+ [13])
 File: imagenes/logo_cliente.png Graphic file (type png)
 <use imagenes/logo_cliente.png>
 Package pdftex.def Info: imagenes/logo_cliente.png  used on input line 85.
@@ -931,7 +1138,7 @@ File: imagenes/logo_empresa_04.png Graphic file (type png)
 <use imagenes/logo_empresa_04.png>
 Package pdftex.def Info: imagenes/logo_empresa_04.png  used on input line 85.
 (pdftex.def)             Requested size: 36.98898pt x 36.98866pt.
- [6] (output/main.aux
+ [14] (output/main.aux
 LaTeX Info: Redefining \. on input line 13.
 LaTeX Info: Redefining \% on input line 13.
 )
@@ -945,31 +1152,37 @@ LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 5.12pt have occurred.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 5E1416D9D09C387A46AFB193DC4B9A45;4929.
+(rerunfilecheck)             Checksum: 21EC118AADD550E45B86BC95396B6B3B;7582.
  ) 
 Here is how much of TeX's memory you used:
- 24550 strings out of 476047
- 448905 string characters out of 5792074
- 1935975 words of memory out of 5000000
- 46091 multiletter control sequences out of 15000+600000
- 568667 words of font info for 76 fonts, out of 8000000 for 9000
+ 27643 strings out of 476047
+ 530067 string characters out of 5792074
+ 1940975 words of memory out of 5000000
+ 49060 multiletter control sequences out of 15000+600000
+ 581803 words of font info for 109 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
- 89i,14n,90p,539b,530s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,15n,96p,612b,864s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/dmin/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600p
 k></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/tex
-live/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/te
-xmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmsl12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
-ts/cm/cmtt12.pfb>
-Output written on output/main.pdf (9 pages, 208355 bytes).
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmsl12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb>
+Output written on output/main.pdf (18 pages, 817958 bytes).
 PDF statistics:
- 278 PDF objects out of 1000 (max. 8388607)
- 221 compressed objects within 3 object streams
- 43 named destinations out of 1000 (max. 500000)
- 316 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 453 PDF objects out of 1000 (max. 8388607)
+ 369 compressed objects within 4 object streams
+ 82 named destinations out of 1000 (max. 500000)
+ 425 words of extra memory for PDF output out of 10000 (max. 10000000)
 

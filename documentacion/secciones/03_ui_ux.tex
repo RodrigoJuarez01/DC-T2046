@@ -1,25 +1,121 @@
 \section{Interfaz de Usuario (UI)}
 
-El diseño de la interfaz prioriza la simplicidad operativa y la visibilidad del estado del sistema, gestionando las expectativas del usuario durante los tiempos de procesamiento de la API.
+En esta sección se detallan las interfaces y la forma en que el cliente interactuará con el sistema.
 
 \subsection{UI-01: Panel de Carga (Widget)}
 La herramienta se desplegará como un Widget insertado directamente dentro de la interfaz de Zoho Books, conteniendo:
 \begin{itemize}
-    \item \textbf{Selector de Archivo:} Área intuitiva para cargar el archivo Excel/CSV exportado de Contpaqi.
-    \item \textbf{Validación Previa:} El botón de "Procesar" permanecerá inhabilitado hasta que el sistema verifique que el archivo tiene el formato y las columnas correctas.
+    \item \textbf{Selector de Archivo:} Área de carga del archivo Excel/CSV exportado de Contpaqi.
+    \item \textbf{Validación Previa:} El botón de ''Procesar'' permanecerá inhabilitado hasta que el sistema verifique que el archivo tiene el formato y las columnas correctas.
 \end{itemize}
 
-\subsection{UI-02: Feedback de Procesamiento en Tiempo Real}
-Dada la naturaleza secuencial del proceso (descrita en la arquitectura), la interfaz debe mantener informado al usuario para evitar cierres accidentales de la ventana:
-\begin{itemize}
-    \item \textbf{Barra de Progreso:} Un indicador visual porcentual basado en el número total de facturas a generar (Ej. "Procesando registro 15 de 50").
-    \item \textbf{Consola de Estado (Log Visual):} Un panel de texto de solo lectura que informe las acciones paso a paso (ej. \textit{"> Factura F-102: Asignando lotes FIFO... OK"}). Esto otorga certeza operativa de que el sistema sigue trabajando.
-\end{itemize}
+En la figura \ref{fig:mockup_01} se ilustra la sección de carga de documentos.
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[font=\sffamily]
+    % Ventana (Marco Principal)
+    \node (window) [draw=gray!50, fill=white, rounded corners, minimum width=10cm, minimum height=6cm, drop shadow] {};
+    
+    % Título (Arriba a la izquierda)
+    \node [anchor=north west] at (window.north west) [xshift=0.5cm, yshift=-0.5cm] {\textbf{Importador Contpaqi v1.0}};
+    
+    % Área de carga (Centrada visualmente)
+    \node (uploadArea) [draw=gray!40, dashed, fill=gray!5, minimum width=8cm, minimum height=2.5cm, rounded corners] at (window.center) [yshift=0.5cm] {
+        \begin{tabular}{c}
+             \huge \textcolor{gray!60}{$\uparrow$} \\ 
+             \textcolor{gray}{Arrastra tu archivo Excel (.xlsx) aquí} \\
+             \textcolor{gray}{\small o haz clic para buscar}
+        \end{tabular}
+    };
+    
+    % Botones (Alineados abajo, DENTRO de la ventana)
+    % Usamos 'at (window.south)' y subimos con 'yshift' para que no se salgan
+    \node (btnCancel) [draw=gray, text=gray, rounded corners, minimum width=2.5cm, minimum height=0.8cm] at (window.south) [xshift=-2cm, yshift=1cm] {Cancelar};
+    
+    % Botón Procesar
+    \node (btnProcess) [fill=gray!30, text=white, rounded corners, minimum width=2.5cm, minimum height=0.8cm] at (window.south) [xshift=2cm, yshift=1cm] {Procesar};
+    
+    % Nota
+    \node [above=of btnProcess, text=gray!70, font=\tiny, yshift=-0.8cm] {(Inactivo hasta validar)};
+
+\end{tikzpicture}
+\caption{Mockup UI-01: Estado inicial esperando carga de archivo.}
+\label{fig:mockup_01}
+
+\end{figure}
+
+\subsection{UI-02: Estado del Procesamiento}
+La interfaz debe mantener informado al usuario el progreso del procesamiento mediante un indicador visual porcentual basado en el número total de facturas a generar (Ej. ''Procesando registro 15 de 50''). Esto se detalla en la figura \ref{fig:mockup_02}.
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[font=\sffamily]
+    % Ventana
+    \node (window) [draw=gray!50, fill=white, rounded corners, minimum width=10cm, minimum height=6cm, drop shadow] {};
+    
+    % Barra de Progreso (Un poco más arriba)
+    \node (progressBarBg) [fill=gray!10, minimum width=8cm, minimum height=0.6cm, rounded corners] at (window.center) [yshift=1cm] {};
+    
+    % Llenado barra
+    \fill [cyan!70, rounded corners] (progressBarBg.south west) rectangle ++(3.2, 0.6);
+    \node at (progressBarBg.center) [text=black] {\small 40\%};
+    
+    % Texto de estado (Encima de la barra)
+    \node [above=of progressBarBg, yshift=-0.3cm] {Procesando registro 20 de 50...};
+    
+    % Consola de Log (Debajo de la barra, pero DENTRO de la ventana)
+    \node (console) [draw=gray!20, fill=black!5, text=black!70, align=left, minimum width=8cm, minimum height=2.2cm, font=\ttfamily\scriptsize, anchor=north] at (progressBarBg.south) [yshift=-0.5cm] {
+        > Validando estructura... OK \\
+        > SKU 'DERMA-001' encontrado. Stock: 15u. \\
+        > Factura F-2034 creada. (PUE) \\
+        > Pago registrado en Caja General. \\
+        > Procesando F-2035...
+    };
+
+\end{tikzpicture}
+\caption{Mockup UI-02: Visualización durante la ejecución secuencial.}
+\label{fig:mockup_02}
+\end{figure}
 
 \subsection{UI-03: Resultados y Gestión de Errores}
-Al finalizar el ciclo de carga, se presentará un resumen ejecutivo ("Dashboard de Cierre"):
+Al finalizar el ciclo de carga, se presentará un resumen, tal como se muestra en la figura \ref{fig:mockup_03}:
 \begin{itemize}
     \item \textbf{Tarjetas de Resumen:} Contadores visuales para \textit{Registros Exitosos} (Verde) y \textit{Fallidos} (Rojo).
-    \item \textbf{Descarga de Errores Inteligente:} En caso de fallos, el sistema generará automáticamente un archivo Excel/CSV que contiene \textbf{únicamente} las filas que no pudieron procesarse, agregando una columna extra con el motivo del error (ej. "SKU no existe en Zoho", "Stock insuficiente").
-    \item \textbf{Objetivo:} Permitir al usuario corregir ese archivo reducido y volver a subirlo inmediatamente, sin necesidad de manipular el archivo original masivo.
+    \item \textbf{Descarga de Errores:} En caso de fallos, se generará un archivo Excel/CSV que contiene únicamente las filas que no pudieron procesarse, agregando una columna con el motivo del error.
 \end{itemize}
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[font=\sffamily]
+    % Ventana
+    \node (window) [draw=gray!50, fill=white, rounded corners, minimum width=10cm, minimum height=6cm, drop shadow] {};
+    \node [anchor=north west] at (window.north west) [xshift=0.5cm, yshift=-0.5cm] {\textbf{Resumen de Carga}};
+    
+    % Tarjetas (Subidas respecto al centro)
+    \node (cardSuccess) [fill=green!10, draw=green!40, rounded corners, minimum width=3.5cm, minimum height=2.5cm] at (window.center) [xshift=-2cm, yshift=0.5cm] {
+        \begin{tabular}{c}
+             \huge \textcolor{green!60!black}{\checkmark} \\
+             \textbf{\textcolor{green!60!black}{45 Exitosos}} \\
+             \small Facturas creadas
+        \end{tabular}
+    };
+    
+    \node (cardError) [fill=red!10, draw=red!40, rounded corners, minimum width=3.5cm, minimum height=2.5cm] at (window.center) [xshift=2cm, yshift=0.5cm] {
+        \begin{tabular}{c}
+             \huge \textcolor{red!60!black}{!} \\
+             \textbf{\textcolor{red!60!black}{5 Fallidos}} \\
+             \small Requieren revisión
+        \end{tabular}
+    };
+    
+    % Botón Descargar (Justo debajo de las tarjetas)
+    \node (btnDownload) [fill=blue!60!cyan, text=white, rounded corners, minimum width=5cm, minimum height=0.8cm] at (window.south) [yshift=1.2cm] {Descargar Reporte de Errores (.csv)};
+    
+    % Texto de ayuda (Debajo del botón, pero dentro del margen)
+    \node [below=of btnDownload, font=\tiny, text=gray, yshift=0.9cm] {El archivo contiene las filas originales para corrección};
+
+\end{tikzpicture}
+\caption{Mockup UI-03: Pantalla final con reporte de excepciones.}
+\label{fig:mockup_03}
+\end{figure}
